@@ -44,7 +44,14 @@ export async function Footer({ locale, dict }: FooterProps) {
           <p>
             © {year} {dict.brand.name}. {dict.footer.rights}
           </p>
-          <p>{dict.footer.made}</p>
+          <a
+            href="https://cleopatrasolutions.com/"
+            target="_blank"
+            rel="noopener"
+            className="underline-offset-4 transition hover:underline"
+          >
+            {dict.footer.made}
+          </a>
         </div>
       </div>
     </footer>
