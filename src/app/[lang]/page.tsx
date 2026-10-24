@@ -4,15 +4,14 @@ import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Reveal } from "@/components/Reveal";
-import { TourCard } from "@/components/TourCard";
-import { getFeaturedTours } from "@/data/tours";
+import { ToursCarousel } from "@/components/ToursCarousel";
+import { tours } from "@/data/tours";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
-  const featured = getFeaturedTours();
 
   return (
     <>
@@ -52,13 +51,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </Reveal>
           </div>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {featured.map((tour, index) => (
-              <Reveal key={tour.slug} delay={index * 0.1}>
-                <TourCard tour={tour} locale={lang} labels={dict.toursPage} />
-              </Reveal>
-            ))}
-          </div>
+          <Reveal className="mt-10">
+            <ToursCarousel tours={tours} locale={lang} labels={dict.toursPage} />
+          </Reveal>
         </div>
       </section>
 
