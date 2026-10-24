@@ -89,9 +89,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </Reveal>
           <AnimatedHeading text={dict.video.title} className="font-display mt-3 text-5xl font-semibold sm:text-6xl" />
           <Reveal className="mt-12">
-            {/* TODO: replace with Yessenia's tour video or an Instagram reel embed */}
-            <div className="flex aspect-video items-center justify-center rounded-3xl border border-white/15 bg-white/5 text-sm text-white/50">
-              Video placeholder
+            <div className="aspect-video overflow-hidden rounded-3xl border border-white/15 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/UIu95uh2Z7E?start=9&rel=0"
+                title="Yessenia tour video"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="h-full w-full"
+              />
             </div>
           </Reveal>
         </div>
