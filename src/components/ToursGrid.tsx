@@ -3,13 +3,13 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import type { Tour } from "@/data/tours";
-import type { Dictionary, Locale } from "@/lib/i18n";
-import { TourCard } from "./TourCard";
+import type { Locale } from "@/lib/i18n";
+import { TourCard, type TourCardLabels } from "./TourCard";
 
 type ToursGridProps = {
   tours: Tour[];
   locale: Locale;
-  labels: Dictionary["toursPage"];
+  labels: TourCardLabels;
 };
 
 export function ToursGrid({ tours, locale, labels }: ToursGridProps) {

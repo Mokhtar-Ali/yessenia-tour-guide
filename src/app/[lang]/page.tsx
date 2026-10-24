@@ -52,7 +52,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
 
           <Reveal className="mt-10">
-            <ToursCarousel tours={tours} locale={lang} labels={dict.toursPage} />
+            <ToursCarousel tours={tours} locale={lang} labels={{ ...dict.toursPage, ...dict.tour }} />
           </Reveal>
         </div>
       </section>

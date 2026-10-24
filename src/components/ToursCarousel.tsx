@@ -2,13 +2,13 @@
 
 import { useRef, useState } from "react";
 import type { Tour } from "@/data/tours";
-import type { Dictionary, Locale } from "@/lib/i18n";
-import { TourCard } from "./TourCard";
+import type { Locale } from "@/lib/i18n";
+import { TourCard, type TourCardLabels } from "./TourCard";
 
 type ToursCarouselProps = {
   tours: Tour[];
   locale: Locale;
-  labels: Dictionary["toursPage"];
+  labels: TourCardLabels;
 };
 
 /** Swipeable, snap-scrolling row of tour cards with previous/next buttons. */
@@ -59,7 +59,7 @@ export function ToursCarousel({ tours, locale, labels }: ToursCarouselProps) {
       <div
         ref={track}
         onScroll={update}
-        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-6 sm:-mx-8 sm:px-8"
+        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-6 pt-4 sm:-mx-8 sm:px-8"
       >
         {tours.map((tour) => (
           <div key={tour.slug} className="flex w-[85%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">

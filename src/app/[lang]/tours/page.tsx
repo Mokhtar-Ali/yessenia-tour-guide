@@ -37,7 +37,7 @@ export default async function ToursPage({ params }: PageProps<"/[lang]/tours">) 
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <ToursGrid tours={tours} locale={lang} labels={dict.toursPage} />
+        <ToursGrid tours={tours} locale={lang} labels={{ ...dict.toursPage, ...dict.tour }} />
       </section>
     </>
   );

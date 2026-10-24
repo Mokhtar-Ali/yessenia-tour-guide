@@ -120,7 +120,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
           <h2 className="font-display text-4xl font-semibold text-foreground">{dict.tour.related}</h2>
           <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
-              <TourCard key={item.slug} tour={item} locale={lang} labels={dict.toursPage} />
+              <TourCard key={item.slug} tour={item} locale={lang} labels={{ ...dict.toursPage, ...dict.tour }} />
             ))}
           </div>
         </div>
