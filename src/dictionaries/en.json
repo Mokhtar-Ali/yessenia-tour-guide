@@ -18,6 +18,7 @@
     "cta2": "Talk to Yessenia"
   },
   "marquee": ["Comuna 13", "Guatapé", "Coffee farms", "Graffiti", "Street food", "Metrocable", "Parque Arví", "Botero"],
+  "statement": "Medellín is a city of color, change and warm people. Yessenia and her team show you all of it, with local stories you will not find in a guidebook.",
   "stats": [
     { "value": "5,000+", "label": "Happy travelers" },
     { "value": "12", "label": "Curated tours" },

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { Reveal } from "@/components/Reveal";
+import { ScrollRevealText } from "@/components/ScrollRevealText";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { media } from "@/lib/media";
 
@@ -39,9 +40,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <AnimatedHeading as="h1" text={dict.about.title} className="font-display mt-3 text-5xl font-semibold sm:text-7xl" />
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/80">
           {dict.about.paragraphs.map((paragraph, index) => (
-            <Reveal key={index} delay={0.1 * index}>
-              <p>{paragraph}</p>
-            </Reveal>
+            <ScrollRevealText key={index} text={paragraph} tight />
           ))}
         </div>
       </div>

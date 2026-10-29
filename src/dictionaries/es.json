@@ -18,6 +18,7 @@
     "cta2": "Hablar con Yessenia"
   },
   "marquee": ["Comuna 13", "Guatapé", "Fincas de café", "Grafiti", "Comida callejera", "Metrocable", "Parque Arví", "Botero"],
+  "statement": "Medellín es una ciudad de color, cambio y gente cálida. Yessenia y su equipo te la muestran toda, con historias locales que no encontrarás en una guía.",
   "stats": [
     { "value": "5.000+", "label": "Viajeros felices" },
     { "value": "12", "label": "Tours curados" },

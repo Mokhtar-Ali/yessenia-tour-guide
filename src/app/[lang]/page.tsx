@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { CountUp } from "@/components/CountUp";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Reveal } from "@/components/Reveal";
+import { ScrollRevealText } from "@/components/ScrollRevealText";
 import { ToursCarousel } from "@/components/ToursCarousel";
 import { tours } from "@/data/tours";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
@@ -23,10 +25,19 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           {dict.stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 0.08}>
               <dt className="order-2 mt-1 text-sm text-muted">{stat.label}</dt>
-              <dd className="font-display text-5xl font-semibold text-burgundy sm:text-6xl">{stat.value}</dd>
+              <dd className="font-display text-5xl font-semibold text-burgundy sm:text-6xl">
+                <CountUp value={stat.value} />
+              </dd>
             </Reveal>
           ))}
         </dl>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 py-24 sm:px-8 sm:py-32">
+        <ScrollRevealText
+          text={dict.statement}
+          className="font-display text-4xl font-semibold leading-[1.15] text-burgundy-deep sm:text-6xl"
+        />
       </section>
 
       <section className="bg-blush py-24">
