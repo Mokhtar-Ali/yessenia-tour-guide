@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AnimatedHeading } from "@/components/AnimatedHeading";
-import { Reveal } from "@/components/Reveal";
 import { TourCard } from "@/components/TourCard";
+import { Words } from "@/components/words";
 import { getTour, tours } from "@/data/tours";
 import { getDictionary, isLocale, localePath, locales } from "@/lib/i18n";
 import { formatUsd } from "@/lib/pricing";
+import { delay } from "@/lib/reveal";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => tours.map((tour) => ({ lang, slug: tour.slug })));
@@ -37,27 +37,29 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
           <Link href={localePath(lang, "/tours")} className="text-sm text-white/70 transition hover:text-white">
             ← {dict.tour.back}
           </Link>
-          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-gold">{tour.category[lang]}</p>
-          <AnimatedHeading
-            as="h1"
-            text={tour.name[lang]}
-            className="font-display mt-3 max-w-4xl text-5xl font-semibold leading-[1.05] sm:text-7xl"
-          />
-          <Reveal delay={0.2}>
-            <p className="mt-6 max-w-2xl text-lg text-white/75">{tour.summary[lang]}</p>
-          </Reveal>
+          <p data-reveal="up" className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+            {tour.category[lang]}
+          </p>
+          <h1 className="font-display mt-3 max-w-4xl text-5xl font-semibold leading-[1.05] sm:text-7xl">
+            <Words text={tour.name[lang]} />
+          </h1>
+          <p data-reveal="up" style={delay(250)} className="mt-6 max-w-2xl text-lg text-white/75">
+            {tour.summary[lang]}
+          </p>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_380px]">
         <div className="space-y-12">
-          <Reveal>
-            <p className="text-lg leading-relaxed text-foreground/80">{tour.description[lang]}</p>
-          </Reveal>
+          <p data-reveal="up" className="text-lg leading-relaxed text-foreground/80">
+            {tour.description[lang]}
+          </p>
 
-          <Reveal>
-            <h2 className="font-display text-3xl font-semibold text-foreground">{dict.tour.highlights}</h2>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div>
+            <h2 className="font-display text-3xl font-semibold text-foreground">
+              <Words text={dict.tour.highlights} />
+            </h2>
+            <ul data-reveal="up" style={delay(200)} className="mt-5 grid gap-3 sm:grid-cols-2">
               {tour.highlights[lang].map((item) => (
                 <li key={item} className="flex items-start gap-3 rounded-2xl bg-blush px-5 py-4 text-sm font-medium text-burgundy-deep">
                   <span className="text-gold">✦</span>
@@ -65,11 +67,13 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
 
-          <Reveal>
-            <h2 className="font-display text-3xl font-semibold text-foreground">{dict.tour.included}</h2>
-            <ul className="mt-5 space-y-3">
+          <div>
+            <h2 className="font-display text-3xl font-semibold text-foreground">
+              <Words text={dict.tour.included} />
+            </h2>
+            <ul data-reveal="up" style={delay(200)} className="mt-5 space-y-3">
               {tour.included[lang].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-foreground/80">
                   <span className="mt-0.5 text-burgundy">✓</span>
@@ -77,11 +81,11 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <Reveal>
+          <div data-reveal="up" style={delay(150)}>
             <div className="rounded-3xl border border-line bg-white p-7 shadow-[0_24px_60px_-30px_rgba(109,18,48,0.4)]">
               <p className="text-xs uppercase tracking-widest text-muted">{dict.toursPage.from}</p>
               <p className="text-4xl font-bold text-burgundy">
@@ -111,16 +115,18 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
               </Link>
               <p className="mt-3 text-center text-xs text-muted">{dict.tour.reserveNote}</p>
             </div>
-          </Reveal>
+          </div>
         </aside>
       </section>
 
       <section className="bg-blush py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="font-display text-4xl font-semibold text-foreground">{dict.tour.related}</h2>
+          <h2 className="font-display text-4xl font-semibold text-foreground">
+            <Words text={dict.tour.related} />
+          </h2>
           <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <TourCard key={item.slug} tour={item} locale={lang} labels={{ ...dict.toursPage, ...dict.tour }} />
+            {related.map((item, index) => (
+              <TourCard key={item.slug} tour={item} locale={lang} labels={{ ...dict.toursPage, ...dict.tour }} index={index} />
             ))}
           </div>
         </div>

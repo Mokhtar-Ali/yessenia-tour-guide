@@ -61,9 +61,9 @@ export function ToursCarousel({ tours, locale, labels }: ToursCarouselProps) {
         onScroll={update}
         className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-6 pt-4 sm:-mx-8 sm:px-8"
       >
-        {tours.map((tour) => (
+        {tours.map((tour, index) => (
           <div key={tour.slug} className="flex w-[85%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
-            <TourCard tour={tour} locale={locale} labels={labels} />
+            <TourCard tour={tour} locale={locale} labels={labels} index={index} />
           </div>
         ))}
       </div>

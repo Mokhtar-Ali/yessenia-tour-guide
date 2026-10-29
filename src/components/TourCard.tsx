@@ -4,6 +4,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
 import type { Tour } from "@/data/tours";
 import { formatUsd } from "@/lib/pricing";
+import { delay } from "@/lib/reveal";
 
 export type TourCardLabels = Dictionary["toursPage"] & Dictionary["tour"];
 
@@ -11,16 +12,22 @@ type TourCardProps = {
   tour: Tour;
   locale: Locale;
   labels: TourCardLabels;
+  /** Position in its row, used to stagger the image reveal. */
+  index?: number;
 };
 
-export function TourCard({ tour, locale, labels }: TourCardProps) {
+export function TourCard({ tour, locale, labels, index = 0 }: TourCardProps) {
   const href = localePath(locale, `/tours/${tour.slug}`);
   return (
     <Link
       href={href}
       className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_-24px_rgba(109,18,48,0.45)]"
     >
-      <div className="relative aspect-[5/4] overflow-hidden bg-gradient-to-br from-burgundy via-burgundy-deep to-black">
+      <div
+        data-reveal="img"
+        style={delay((index % 3) * 120)}
+        className="relative aspect-[5/4] overflow-hidden bg-gradient-to-br from-burgundy via-burgundy-deep to-black"
+      >
         {tour.image ? (
           <Image
             src={tour.image}

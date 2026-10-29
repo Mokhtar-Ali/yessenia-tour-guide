@@ -37,7 +37,7 @@ export function ToursGrid({ tours, locale, labels }: ToursGridProps) {
 
       <motion.div layout className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {visible.map((tour) => (
+          {visible.map((tour, index) => (
             <motion.div
               key={tour.slug}
               layout
@@ -46,7 +46,7 @@ export function ToursGrid({ tours, locale, labels }: ToursGridProps) {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.35 }}
             >
-              <TourCard tour={tour} locale={locale} labels={labels} />
+              <TourCard tour={tour} locale={locale} labels={labels} index={index} />
             </motion.div>
           ))}
         </AnimatePresence>
