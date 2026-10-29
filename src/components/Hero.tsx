@@ -7,7 +7,8 @@ import { useRef } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
 import { media } from "@/lib/media";
-import { AnimatedHeading } from "./AnimatedHeading";
+import { delay } from "@/lib/reveal";
+import { Words } from "./words";
 
 type HeroProps = {
   locale: Locale;
@@ -36,37 +37,22 @@ export function Hero({ locale, hero }: HeroProps) {
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
+        <p
+          data-reveal="up"
           className="mb-6 inline-block rounded-full border border-white/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-white/80"
         >
           {hero.eyebrow}
-        </motion.p>
+        </p>
 
-        <AnimatedHeading
-          as="h1"
-          text={hero.title}
-          delay={0.2}
-          className="font-display max-w-4xl text-5xl font-semibold leading-[1.02] text-white sm:text-7xl lg:text-7xl xl:text-8xl"
-        />
+        <h1 className="font-display max-w-4xl text-5xl font-semibold leading-[1.02] text-white sm:text-7xl lg:text-7xl xl:text-8xl">
+          <Words text={hero.title} />
+        </h1>
 
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="mt-8 max-w-xl text-lg leading-relaxed text-white/80"
-        >
+        <p data-reveal="up" style={delay(500)} className="mt-8 max-w-xl text-lg leading-relaxed text-white/80">
           {hero.subtitle}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.1 }}
-          className="mt-10 flex flex-wrap gap-4"
-        >
+        <div data-reveal="up" style={delay(650)} className="mt-10 flex flex-wrap gap-4">
           <Link
             href={localePath(locale, "/tours")}
             className="rounded-full bg-white px-8 py-4 font-semibold text-burgundy transition hover:-translate-y-0.5 hover:bg-gold hover:text-burgundy-deep"
@@ -79,16 +65,15 @@ export function Hero({ locale, hero }: HeroProps) {
           >
             {hero.cta2}
           </Link>
-        </motion.div>
+        </div>
         </div>
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.94, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-sm lg:max-w-none"
-        >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl border border-white/25 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
+        <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+          <div
+            data-reveal="img"
+            style={delay(300)}
+            className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl border border-white/25"
+          >
             <Image
               src={media("about me.jpeg")}
               alt="Yessenia"
@@ -98,7 +83,7 @@ export function Hero({ locale, hero }: HeroProps) {
               className="object-cover"
             />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
