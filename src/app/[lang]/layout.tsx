@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { RevealObserver } from "@/components/reveal-observer";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 
 // Fonts are self-hosted from npm (@fontsource) so builds never depend on reaching Google Fonts.
@@ -36,6 +37,10 @@ const body = localFont({
   weight: "200 800",
 });
 
+// Runs before first paint so the hidden starting state of scroll reveals never flashes.
+const revealScript =
+  "try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rv')}catch(e){}";
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -62,11 +67,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const dict = await getDictionary(lang);
 
   return (
-    <html lang={lang} className={`${display.variable} ${body.variable} h-full`}>
+    <html lang={lang} className={`${display.variable} ${body.variable} h-full`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col">
+        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
         <Header locale={lang} nav={dict.nav} brand={dict.brand} />
         <main className="flex-1">{children}</main>
         <Footer locale={lang} dict={dict} />
+        <RevealObserver />
       </body>
     </html>
   );
