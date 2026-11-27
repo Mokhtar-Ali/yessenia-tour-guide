@@ -32,13 +32,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <h2 className="text-3xl font-light text-foreground sm:text-4xl">
                 <Words text={dict.featured.title} />
               </h2>
+              <p className="mt-3 text-base text-muted">{dict.featured.subtitle}</p>
             </div>
-            <div data-reveal="up" style={delay(250)}>
+            <div data-reveal="up" style={delay(250)} className="flex flex-wrap gap-3">
               <Link
                 href={localePath(lang, "/tours")}
                 className="rounded-full border border-burgundy px-6 py-3 text-sm font-semibold text-burgundy transition hover:bg-burgundy hover:text-white"
               >
                 {dict.featured.viewAll}
+              </Link>
+              <Link href={`${localePath(lang, "/tours")}#itinerary`} className="btn-signal rounded-full px-6 py-3 text-sm font-semibold">
+                {dict.featured.makeItinerary}
               </Link>
             </div>
           </div>

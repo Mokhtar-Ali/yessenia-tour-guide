@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ItineraryBuilder } from "@/components/ItineraryBuilder";
 import { ToursGrid } from "@/components/ToursGrid";
 import { Words } from "@/components/words";
 import { tours } from "@/data/tours";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 import { delay } from "@/lib/reveal";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/tours">): Promise<Metadata> {
@@ -36,6 +37,22 @@ export default async function ToursPage({ params }: PageProps<"/[lang]/tours">) 
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <ToursGrid tours={tours} locale={lang} labels={{ ...dict.toursPage, ...dict.tour }} />
+      </section>
+
+      <section id="itinerary" className="scroll-mt-24 bg-blush py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">{dict.itinerary.eyebrow}</p>
+          <h2 className="mt-3 text-4xl font-light sm:text-5xl">{dict.itinerary.title}</h2>
+          <p className="mt-4 max-w-xl text-muted">{dict.itinerary.text}</p>
+          <div className="mt-10">
+            <ItineraryBuilder
+              locale={lang}
+              tours={tours.map((t) => ({ slug: t.slug, name: t.name[lang], priceUsd: t.priceUsd }))}
+              labels={dict.itinerary}
+              contactHref={localePath(lang, "/contact")}
+            />
+          </div>
+        </div>
       </section>
     </>
   );

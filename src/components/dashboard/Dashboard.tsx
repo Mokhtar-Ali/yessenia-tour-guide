@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { sampleBookings, sampleLeads, type Booking } from "@/data/dashboard-sample";
 import { tours } from "@/data/tours";
+import { useOffDays } from "@/lib/availability";
 import { BookingsView } from "./BookingsView";
 import { CalendarView } from "./CalendarView";
 import { GuestsView } from "./GuestsView";
@@ -24,7 +25,7 @@ const NAV = [
 export function Dashboard() {
   const [view, setView] = useState<string>("overview");
   const [bookings, setBookings] = useState<Booking[]>(sampleBookings);
-  const [off, setOff] = useState<Set<string>>(new Set(["2026-12-24", "2026-12-25", "2026-12-31"]));
+  const [off, toggle] = useOffDays();
   const [tourRows, setTourRows] = useState<TourRow[]>(
     tours.map((t) => ({ slug: t.slug, name: t.name.en, priceUsd: t.priceUsd, active: true, maxGuests: 8, images: [] })),
   );
@@ -32,13 +33,6 @@ export function Dashboard() {
 
   const update = (ref: string, patch: Partial<Booking>) =>
     setBookings((cur) => cur.map((b) => (b.reference === ref ? { ...b, ...patch } : b)));
-  const toggle = (iso: string) =>
-    setOff((cur) => {
-      const next = new Set(cur);
-      if (next.has(iso)) next.delete(iso);
-      else next.add(iso);
-      return next;
-    });
 
   return (
     <div className="min-h-screen bg-[#fbf7f8] text-foreground lg:flex">

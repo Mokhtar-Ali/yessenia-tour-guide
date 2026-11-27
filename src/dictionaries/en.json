@@ -21,8 +21,10 @@
   },
   "featured": {
     "eyebrow": "Signature experiences",
-    "title": "Pick your Medellín",
-    "viewAll": "View all tours"
+    "title": "Pick your tours in Medellín",
+    "viewAll": "View all tours",
+    "subtitle": "Or select from the experiences.",
+    "makeItinerary": "Make me an itinerary"
   },
   "why": {
     "title": "Why travel with Yessenia",
@@ -83,6 +85,46 @@
       {
         "q": "What languages do you offer?",
         "a": "Tours are available in English and Spanish."
+      },
+      {
+        "q": "What is included in the price?",
+        "a": "Each tour page lists what is included. The price is per tour, so it is the same for 1 guest or a full group, up to the maximum group size shown."
+      },
+      {
+        "q": "How many people can join one tour?",
+        "a": "Every tour has a maximum group size, shown on its page. The price does not change with the number of guests."
+      },
+      {
+        "q": "Can I pay the full amount online?",
+        "a": "Yes. At checkout you choose between the 20% deposit and paying the full price. With the deposit, you pay the rest in cash or PayPal when you meet your guide."
+      },
+      {
+        "q": "Which currency do I pay in?",
+        "a": "Prices are shown in US dollars. Your online payment is converted to Colombian pesos at checkout."
+      },
+      {
+        "q": "Can I plan several days at once?",
+        "a": "Yes. Use Make me an itinerary on the tours page: pick your days, add a daytime tour and a night tour if you like, and send the plan to Yessenia. Days she is not available show as unavailable."
+      },
+      {
+        "q": "Where do we meet?",
+        "a": "[ASK YESSENIA: pickup points and whether hotel pickup is included]"
+      },
+      {
+        "q": "What should I bring?",
+        "a": "[ASK YESSENIA: what to wear and bring on tour days]"
+      },
+      {
+        "q": "What if it rains?",
+        "a": "[ASK YESSENIA: rain and weather policy]"
+      },
+      {
+        "q": "Can I bring children?",
+        "a": "[ASK YESSENIA: age and family rules]"
+      },
+      {
+        "q": "How do I contact Yessenia?",
+        "a": "Message her on WhatsApp or use the contact page."
       }
     ]
   },
@@ -194,5 +236,29 @@
       "Planning a trip to Medellín",
       "Watch on Instagram"
     ]
+  },
+  "itinerary": {
+    "eyebrow": "Plan your trip",
+    "title": "Make me an itinerary",
+    "text": "Pick your days, then add a daytime tour, a night tour, or both. Days Yessenia is not available are marked unavailable.",
+    "cta": "Make me an itinerary",
+    "prev": "Previous month",
+    "next": "Next month",
+    "unavailable": "Unavailable",
+    "legend": "Tap the days you want. Crossed-out days are not available.",
+    "empty": "Choose one or more days on the calendar to start.",
+    "day": "Daytime",
+    "night": "Night",
+    "noTour": "No tour",
+    "guests": "Guests",
+    "summaryTitle": "Your itinerary",
+    "total": "Total for these tours",
+    "note": "Prices are per tour, whatever the group size. Send it to Yessenia and she will get back to you.",
+    "send": "Send to Yessenia",
+    "clear": "Clear all",
+    "remove": "Remove day",
+    "messageIntro": "Hi Yessenia, I would like to plan this itinerary:",
+    "messageGuests": "Guests",
+    "messageTotal": "Total"
   }
 }

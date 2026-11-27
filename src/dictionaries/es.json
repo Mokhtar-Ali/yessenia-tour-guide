@@ -21,8 +21,10 @@
   },
   "featured": {
     "eyebrow": "Experiencias destacadas",
-    "title": "Elige tu Medellín",
-    "viewAll": "Ver todos los tours"
+    "title": "Elige tus tours en Medellín",
+    "viewAll": "Ver todos los tours",
+    "subtitle": "O selecciona entre las experiencias.",
+    "makeItinerary": "Hazme un itinerario"
   },
   "why": {
     "title": "Por qué viajar con Yessenia",
@@ -83,6 +85,46 @@
       {
         "q": "¿En qué idiomas ofrecen los tours?",
         "a": "Los tours están disponibles en inglés y español."
+      },
+      {
+        "q": "¿Qué incluye el precio?",
+        "a": "La página de cada tour indica lo que incluye. El precio es por tour, así que es el mismo para 1 persona o para un grupo completo, hasta el máximo indicado."
+      },
+      {
+        "q": "¿Cuántas personas pueden ir en un tour?",
+        "a": "Cada tour tiene un tamaño máximo de grupo, indicado en su página. El precio no cambia según el número de personas."
+      },
+      {
+        "q": "¿Puedo pagar todo en línea?",
+        "a": "Sí. Al pagar eliges entre el depósito del 20% o pagar el precio completo. Con el depósito, pagas el resto en efectivo o PayPal cuando conozcas a tu guía."
+      },
+      {
+        "q": "¿En qué moneda pago?",
+        "a": "Los precios se muestran en dólares. Tu pago en línea se convierte a pesos colombianos al pagar."
+      },
+      {
+        "q": "¿Puedo planear varios días a la vez?",
+        "a": "Sí. Usa Hazme un itinerario en la página de tours: elige tus días, agrega un tour de día y uno de noche si quieres, y envía el plan a Yessenia. Los días en que ella no está disponible aparecen como no disponibles."
+      },
+      {
+        "q": "¿Dónde nos encontramos?",
+        "a": "[ASK YESSENIA: puntos de encuentro y si incluye recogida en el hotel]"
+      },
+      {
+        "q": "¿Qué debo llevar?",
+        "a": "[ASK YESSENIA: qué ropa y qué llevar en los tours]"
+      },
+      {
+        "q": "¿Qué pasa si llueve?",
+        "a": "[ASK YESSENIA: política de lluvia y clima]"
+      },
+      {
+        "q": "¿Puedo ir con niños?",
+        "a": "[ASK YESSENIA: reglas de edad y familias]"
+      },
+      {
+        "q": "¿Cómo contacto a Yessenia?",
+        "a": "Escríbele por WhatsApp o usa la página de contacto."
       }
     ]
   },
@@ -194,5 +236,29 @@
       "Cómo planear tu viaje a Medellín",
       "Mira en Instagram"
     ]
+  },
+  "itinerary": {
+    "eyebrow": "Planea tu viaje",
+    "title": "Hazme un itinerario",
+    "text": "Elige tus días y agrega un tour de día, un tour de noche, o ambos. Los días en que Yessenia no está disponible aparecen como no disponibles.",
+    "cta": "Hazme un itinerario",
+    "prev": "Mes anterior",
+    "next": "Mes siguiente",
+    "unavailable": "No disponible",
+    "legend": "Toca los días que quieras. Los días tachados no están disponibles.",
+    "empty": "Elige uno o más días en el calendario para empezar.",
+    "day": "De día",
+    "night": "De noche",
+    "noTour": "Sin tour",
+    "guests": "Personas",
+    "summaryTitle": "Tu itinerario",
+    "total": "Total de estos tours",
+    "note": "Los precios son por tour, sin importar el tamaño del grupo. Envíaselo a Yessenia y ella te responderá.",
+    "send": "Enviar a Yessenia",
+    "clear": "Borrar todo",
+    "remove": "Quitar día",
+    "messageIntro": "Hola Yessenia, me gustaría planear este itinerario:",
+    "messageGuests": "Personas",
+    "messageTotal": "Total"
   }
 }
