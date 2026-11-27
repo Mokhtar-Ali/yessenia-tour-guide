@@ -29,9 +29,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <h2 className="mb-10 max-w-2xl text-3xl font-light sm:text-4xl">{dict.talk.title}</h2>
           <TalkingVideos
-            play={dict.talk.play}
             open={dict.talk.open}
-            items={["DSLTwBVEX1T", "DVw_S8ikU6O", "DfTKPQ7lYO8"].map((code, i) => ({ code, slide: code === "DfTKPQ7lYO8" ? 5 : undefined, label: dict.talk.items[i], poster: `/images/memories/full/${["m07", "m19", "m54"][i]}.webp` }))}
+            items={["DSLTwBVEX1T", "DVw_S8ikU6O", "DfTKPQ7lYO8"].map((code, i) => ({ code, slide: code === "DfTKPQ7lYO8" ? 5 : undefined, label: dict.talk.items[i] }))}
           />
         </div>
       </section>
