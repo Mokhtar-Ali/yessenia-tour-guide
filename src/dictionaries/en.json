@@ -172,5 +172,20 @@
   "whatsapp": {
     "label": "WhatsApp",
     "message": "Hi Yessenia, I would like to book a tour in Medellín."
+  },
+  "memories": {
+    "title": "Recent trips",
+    "text": "Guests from the last months, on the tours they booked.",
+    "alt": "Guests on a tour with Yessenia in Medellín"
+  },
+  "talk": {
+    "title": "Hear it from Yessenia and her guests",
+    "play": "Tap to play",
+    "open": "Open on Instagram",
+    "items": [
+      "Yessenia on how to plan your trip",
+      "Guests on their day in Medellín",
+      "A tour in her own words"
+    ]
   }
 }

@@ -172,5 +172,20 @@
   "whatsapp": {
     "label": "WhatsApp",
     "message": "Hola Yessenia, quisiera reservar un tour en Medellín."
+  },
+  "memories": {
+    "title": "Viajes recientes",
+    "text": "Viajeros de los últimos meses, en los tours que reservaron.",
+    "alt": "Viajeros en un tour con Yessenia en Medellín"
+  },
+  "talk": {
+    "title": "Escúchalo de Yessenia y sus viajeros",
+    "play": "Toca para reproducir",
+    "open": "Abrir en Instagram",
+    "items": [
+      "Yessenia sobre cómo planear tu viaje",
+      "Viajeros sobre su día en Medellín",
+      "Un tour en sus propias palabras"
+    ]
   }
 }

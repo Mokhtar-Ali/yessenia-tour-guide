@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/Hero";
+import { MemoriesBoard } from "@/components/MemoriesBoard";
+import { TalkingVideos } from "@/components/TalkingVideos";
 import { InstagramGrid } from "@/components/InstagramGrid";
 import { ToursCarousel } from "@/components/ToursCarousel";
 import Image from "next/image";
@@ -20,6 +22,19 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero locale={lang} hero={dict.hero} />
+
+      <MemoriesBoard title={dict.memories.title} text={dict.memories.text} alt={dict.memories.alt} />
+
+      <section className="bg-burgundy-deep py-20 text-white sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <h2 className="mb-10 max-w-2xl text-3xl font-light sm:text-4xl">{dict.talk.title}</h2>
+          <TalkingVideos
+            play={dict.talk.play}
+            open={dict.talk.open}
+            items={["DSLTwBVEX1T", "DVw_S8ikU6O", "DfTKPQ7lYO8"].map((code, i) => ({ code, label: dict.talk.items[i] }))}
+          />
+        </div>
+      </section>
 
       <section className="mx-auto max-w-4xl px-5 py-24 sm:px-8 sm:py-28">
         <p data-reveal="up" className="text-2xl font-light leading-snug text-foreground sm:text-4xl">
