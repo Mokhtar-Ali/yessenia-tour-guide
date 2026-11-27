@@ -68,7 +68,7 @@ export function Hero({ locale, hero }: HeroProps) {
           </Link>
           <Link
             href={localePath(locale, "/contact")}
-            className="rounded-full border border-white/40 px-8 py-4 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10"
+            className="hidden rounded-full border border-white/40 px-8 py-4 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 lg:inline-block"
           >
             {hero.cta2}
           </Link>
