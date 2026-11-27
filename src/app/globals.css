@@ -171,6 +171,7 @@ body {
   to { transform: translateX(calc(-50% - 0.625rem)); }
 }
 .about-marquee { animation: about-slide 70s linear infinite; }
+/* Visitors who ask for less motion get a calmer, slower drift instead of a frozen strip. */
 @media (prefers-reduced-motion: reduce) {
-  .about-marquee { animation: none; }
+  .about-marquee { animation-duration: 160s; }
 }
