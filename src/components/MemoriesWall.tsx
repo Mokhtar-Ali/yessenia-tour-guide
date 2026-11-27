@@ -13,21 +13,21 @@ const rnd = (n: number) => {
   return x - Math.floor(x);
 };
 
-/** Fixed, hand-feel positions: a loose 10 x 4 spread with the middle left open for the title. */
+/** A tight 10 x 4 spread, no jitter, so tiles overlap evenly and leave no gaps. The middle is left for the panel. */
 function scatterSlots() {
   const slots: { left: number; top: number; width: number; tilt: number; depth: number }[] = [];
+  const width = 12.6;
+  const heightPct = width * 1.25 * (1500 / 800); // tile height as % of the board height
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       if ((c === 4 || c === 5) && (r === 1 || r === 2)) continue;
       const n = r * COLS + c;
-      const big = rnd(n + 3) > 0.72;
-      const width = big ? 16 : 12.5 + rnd(n + 9) * 2.5;
       slots.push({
-        left: ((c + 0.5) / COLS) * 100 - width / 2 + (rnd(n + 1) - 0.5) * 3,
-        top: ((r + 0.5) / ROWS) * 100 - 11 + (rnd(n + 5) - 0.5) * 8,
+        left: (c + 0.5) * (100 / COLS) - width / 2,
+        top: (r + 0.5) * (100 / ROWS) - heightPct / 2,
         width,
-        tilt: (rnd(n + 7) - 0.5) * 16,
-        depth: big ? 1 : 0.4 + rnd(n + 11) * 0.5,
+        tilt: (rnd(n + 7) - 0.5) * 9,
+        depth: 0.3 + rnd(n + 11) * 0.7,
       });
     }
   }
@@ -40,14 +40,14 @@ function ScatterTile({
 }: {
   file: string; alt: string; slot: (typeof SLOTS)[number]; n: number; progress: MotionValue<number>; onOpen: () => void;
 }) {
-  const y = useTransform(progress, [0, 1], [slot.depth * 70, slot.depth * -70]);
+  const y = useTransform(progress, [0, 1], [slot.depth * 22, slot.depth * -22]);
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, delay: (n % 8) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-      style={{ y, rotate: slot.tilt, left: `${slot.left}%`, top: `${slot.top}%`, width: `${slot.width}%`, zIndex: slot.depth > 0.9 ? 10 : 5 }}
+      style={{ y, rotate: slot.tilt, left: `${slot.left}%`, top: `${slot.top}%`, width: `${slot.width}%`, zIndex: 5 + (n % 3) }}
       className="absolute hover:!z-[25]"
     >
       <button
@@ -58,7 +58,7 @@ function ScatterTile({
         style={{ animation: `memory-float ${5 + (n % 5)}s ease-in-out ${-(n % 7) * 0.9}s infinite`, ["--tilt" as string]: "0deg" }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/images/memories/${file}`} alt={alt} width={480} height={600} loading="lazy" decoding="async" className="h-full w-full rounded-[4px] object-cover" />
+        <img src={`/images/memories/${file}`} alt={alt} width={480} height={600} className="h-full w-full rounded-[4px] object-cover" />
       </button>
     </motion.div>
   );
@@ -137,8 +137,8 @@ export function MemoriesWall({ title, text, alt, all, files, boardIdx }: Props) 
         })}
       </ul>
 
-      <div ref={boardRef} className="relative mx-auto hidden h-[760px] max-w-[1500px] lg:block">
-        <div className="absolute left-1/2 top-1/2 z-[30] flex w-[min(30%,420px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-[2rem] bg-blush px-8 py-10 text-center shadow-2xl ring-1 ring-burgundy/10">
+      <div ref={boardRef} className="relative mx-auto hidden aspect-[1500/800] w-full max-w-[1500px] lg:block">
+        <div className="absolute left-1/2 top-1/2 z-[30] flex w-[min(30%,420px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-[2rem] bg-blush px-8 py-14 text-center shadow-2xl ring-1 ring-burgundy/10">
           <h2 className="font-display text-5xl font-light leading-none text-burgundy xl:text-6xl">{title}</h2>
           <p className="mt-4 max-w-xs text-base text-foreground/70">{text}</p>
           <button
