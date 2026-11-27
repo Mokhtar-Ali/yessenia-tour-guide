@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { getTour } from "@/data/tours";
 import { isLocale } from "@/lib/i18n";
 import { getPaymentProvider } from "@/lib/payments";
-import { calculatePrice } from "@/lib/pricing";
+import { amountDueNow, calculatePrice } from "@/lib/pricing";
 
 type CheckoutPayload = {
   tourSlug?: string;
@@ -16,6 +16,7 @@ type CheckoutPayload = {
   lang?: string;
   accepted?: boolean;
   signature?: string;
+  payOption?: string;
 };
 
 function newReference(): string {
@@ -60,12 +61,14 @@ export async function POST(request: Request) {
 
   // Price is always recomputed on the server from the tour data. The client never sets the amount.
   const price = calculatePrice(tour.priceUsd);
+  const payOption = body.payOption === "full" ? "full" : "deposit";
+  const amountUsd = amountDueNow(price, payOption);
   const reference = newReference();
   const origin = new URL(request.url).origin;
 
   const session = await getPaymentProvider().createCheckout({
     reference,
-    depositUsd: price.depositUsd,
+    amountUsd,
     customerEmail: email,
     customerName: name,
     customerPhone: body.phone?.trim() || undefined,
@@ -79,7 +82,9 @@ export async function POST(request: Request) {
     tour: tour.slug,
     date,
     guests,
-    depositUsd: price.depositUsd,
+    payOption,
+    amountUsd,
+    totalUsd: price.totalUsd,
     mode: session.mode,
     policyAccepted: true,
     signedBy: signature,

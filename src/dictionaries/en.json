@@ -137,10 +137,17 @@
     "required": "Please fill in all required fields.",
     "policyTitle": "Cancellation policy",
     "policyText": "[ASK YESSENIA: cancellation and refund terms]",
-    "agree": "I have read and accept the cancellation policy and I authorize the 20% deposit.",
+    "agree": "I have read and accept the cancellation policy and I authorize this payment.",
     "signature": "Type your full name to sign",
     "signatureMismatch": "Your signature must match the full name above.",
-    "agreeRequired": "Please accept the cancellation policy and sign with your name."
+    "agreeRequired": "Please accept the cancellation policy and sign with your name.",
+    "payOptionTitle": "How would you like to pay?",
+    "payDeposit": "20% deposit",
+    "payDepositNote": "Pay the rest in cash or PayPal when we meet.",
+    "payFull": "Pay in full",
+    "payFullNote": "Nothing left to pay on the day.",
+    "dueToday": "Due today",
+    "payFullButton": "Pay in full"
   },
   "success": {
     "title": "You're booked",

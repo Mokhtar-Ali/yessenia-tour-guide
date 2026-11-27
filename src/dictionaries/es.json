@@ -137,10 +137,17 @@
     "required": "Por favor completa todos los campos obligatorios.",
     "policyTitle": "Política de cancelación",
     "policyText": "[ASK YESSENIA: cancellation and refund terms]",
-    "agree": "He leído y acepto la política de cancelación y autorizo el depósito del 20%.",
+    "agree": "He leído y acepto la política de cancelación y autorizo este pago.",
     "signature": "Escribe tu nombre completo para firmar",
     "signatureMismatch": "Tu firma debe coincidir con el nombre completo de arriba.",
-    "agreeRequired": "Por favor acepta la política de cancelación y firma con tu nombre."
+    "agreeRequired": "Por favor acepta la política de cancelación y firma con tu nombre.",
+    "payOptionTitle": "¿Cómo quieres pagar?",
+    "payDeposit": "Depósito del 20%",
+    "payDepositNote": "Paga el resto en efectivo o PayPal cuando nos encontremos.",
+    "payFull": "Pagar todo",
+    "payFullNote": "No queda nada por pagar el día del tour.",
+    "dueToday": "A pagar hoy",
+    "payFullButton": "Pagar todo"
   },
   "success": {
     "title": "Reserva confirmada",

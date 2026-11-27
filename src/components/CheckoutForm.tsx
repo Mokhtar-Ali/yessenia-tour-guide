@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { calculatePrice, formatUsd } from "@/lib/pricing";
+import { amountDueNow, calculatePrice, formatUsd, type PayOption } from "@/lib/pricing";
 
 const noopSubscribe = () => () => {};
 const tomorrowIso = () => new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -33,10 +33,12 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
   const [fullName, setFullName] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [signature, setSignature] = useState("");
+  const [payOption, setPayOption] = useState<PayOption>("deposit");
 
   const tour = tours.find((item) => item.slug === slug);
   const guestCount = tour ? Math.min(guests, tour.maxGuests) : guests;
   const price = tour ? calculatePrice(tour.priceUsd) : null;
+  const dueNow = price ? amountDueNow(price, payOption) : 0;
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,7 +60,7 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, tourSlug: tour.slug, guests: guestCount, lang: locale, accepted, signature: signature.trim() }),
+        body: JSON.stringify({ ...form, tourSlug: tour.slug, guests: guestCount, lang: locale, accepted, signature: signature.trim(), payOption }),
       });
       if (!response.ok) {
         setStatus("error");
@@ -143,6 +145,39 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
           <textarea name="notes" rows={3} className={field} />
         </label>
 
+        <fieldset>
+          <legend className="text-sm font-semibold text-foreground">{labels.payOptionTitle}</legend>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            {(
+              [
+                ["deposit", labels.payDeposit, labels.payDepositNote, price ? formatUsd(price.depositUsd) : ""],
+                ["full", labels.payFull, labels.payFullNote, price ? formatUsd(price.totalUsd) : ""],
+              ] as const
+            ).map(([value, title, note, amount]) => (
+              <label
+                key={value}
+                className={`cursor-pointer rounded-2xl border p-5 transition ${
+                  payOption === value ? "border-burgundy bg-blush ring-4 ring-burgundy/10" : "border-line bg-white hover:border-burgundy"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="payOption"
+                  value={value}
+                  checked={payOption === value}
+                  onChange={() => setPayOption(value)}
+                  className="sr-only"
+                />
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="font-semibold text-foreground">{title}</span>
+                  <span className="font-semibold text-burgundy">{amount}</span>
+                </span>
+                <span className="mt-1 block text-sm text-muted">{note}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <fieldset className="rounded-2xl border border-line bg-blush p-6">
           <legend className="px-2 text-sm font-semibold text-foreground">{labels.policyTitle}</legend>
           <p className="text-sm leading-relaxed text-muted">{labels.policyText}</p>
@@ -183,12 +218,12 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
                 <dd className="font-semibold">{formatUsd(price.totalUsd)}</dd>
               </div>
               <div className="flex justify-between text-base">
-                <dt className="font-semibold text-burgundy">{labels.deposit}</dt>
-                <dd className="font-bold text-burgundy">{formatUsd(price.depositUsd)}</dd>
+                <dt className="font-semibold text-burgundy">{labels.dueToday}</dt>
+                <dd className="font-bold text-burgundy">{formatUsd(dueNow)}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-muted">{labels.balance}</dt>
-                <dd className="font-semibold">{formatUsd(price.balanceUsd)}</dd>
+                <dd className="font-semibold">{formatUsd(price.totalUsd - dueNow)}</dd>
               </div>
             </dl>
           ) : (
@@ -200,7 +235,7 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
             disabled={status === "sending"}
             className="mt-8 w-full btn-signal rounded-full px-6 py-4 font-semibold disabled:opacity-60"
           >
-            {status === "sending" ? labels.processing : labels.pay}
+            {status === "sending" ? labels.processing : payOption === "full" ? labels.payFullButton : labels.pay}
           </button>
           {status === "error" && <p className="mt-3 text-sm text-red-700">{labels.error}</p>}
           {status === "agree" && <p className="mt-3 text-sm text-red-700">{labels.agreeRequired}</p>}

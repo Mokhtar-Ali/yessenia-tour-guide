@@ -33,7 +33,7 @@ Burgundy `#6d1230` with deep burgundy `#470a1e`, a blush tint and a small gold a
 
 ## Payments
 
-Deposit is 20% of the total, paid online. The remaining 80% is paid in cash or PayPal when guest and guide meet. Guests must accept the cancellation policy and sign with their full name at checkout; the server logs the signature, time and IP with the booking (demo: console only, nothing is stored or emailed yet).
+At checkout the guest chooses to pay the 20% deposit or the full price online. With the deposit, the remaining 80% is paid in cash or PayPal when guest and guide meet. Guests must accept the cancellation policy and sign with their full name at checkout; the server logs the signature, time and IP with the booking (demo: console only, nothing is stored or emailed yet).
 
 With no payment keys set, checkout runs in **demo mode**: it goes straight to the success page and no money moves. To go live, copy `.env.example` to `.env.local`, fill in the Wompi keys, and add the same variables in Vercel.
 

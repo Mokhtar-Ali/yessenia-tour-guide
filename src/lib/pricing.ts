@@ -20,6 +20,13 @@ export function calculatePrice(priceUsd: number): PriceBreakdown {
   };
 }
 
+/** What the guest pays online: the 20% deposit, or the whole price. */
+export type PayOption = "deposit" | "full";
+
+export function amountDueNow(price: PriceBreakdown, option: PayOption): number {
+  return option === "full" ? price.totalUsd : price.depositUsd;
+}
+
 export function formatUsd(amount: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",

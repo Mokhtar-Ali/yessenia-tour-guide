@@ -32,7 +32,7 @@ export class WompiProvider implements PaymentProvider {
 
   async createCheckout(input: CheckoutInput): Promise<CheckoutSession> {
     const currency = "COP";
-    const amountInCents = usdToCopCents(input.depositUsd, this.usdCopRate);
+    const amountInCents = usdToCopCents(input.amountUsd, this.usdCopRate);
 
     const params = new URLSearchParams({
       "public-key": this.publicKey,

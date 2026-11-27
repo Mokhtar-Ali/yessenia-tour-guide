@@ -2,7 +2,7 @@ export type CheckoutInput = {
   /** Unique booking reference, also used as the payment reference. */
   reference: string;
   /** Deposit amount in USD (what the guest sees). */
-  depositUsd: number;
+  amountUsd: number;
   customerEmail: string;
   customerName: string;
   customerPhone?: string;
