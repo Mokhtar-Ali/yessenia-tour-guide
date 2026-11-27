@@ -2,6 +2,8 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
+import { INSTAGRAM_URL } from "@/data/instagram";
+import { whatsappHref } from "@/lib/whatsapp";
 
 type FooterProps = {
   locale: Locale;
@@ -35,8 +37,16 @@ export async function Footer({ locale, dict }: FooterProps) {
           </Link>
         </nav>
         <div className="text-sm text-white/70">
-          {/* TODO: replace with Yessenia's real contact details and social links */}
           <p>Medellín, Colombia</p>
+          <a
+            href={whatsappHref(localePath(locale, "/contact"), dict.whatsapp.message)}
+            className="mt-3 block text-white/80 hover:text-white"
+          >
+            WhatsApp
+          </a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className="mt-2 block text-white/80 hover:text-white">
+            Instagram
+          </a>
         </div>
       </div>
       <div className="border-t border-white/10">

@@ -168,5 +168,9 @@
   "footer": {
     "rights": "All rights reserved.",
     "made": "Created by Cleopatra Solutions"
+  },
+  "whatsapp": {
+    "label": "WhatsApp",
+    "message": "Hi Yessenia, I would like to book a tour in Medellín."
   }
 }

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { localePath } from "@/lib/i18n";
 import { RevealObserver } from "@/components/reveal-observer";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 
@@ -78,6 +80,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Header locale={lang} nav={dict.nav} brand={dict.brand} />
         <main className="flex-1">{children}</main>
         <Footer locale={lang} dict={dict} />
+        <WhatsAppButton label={dict.whatsapp.label} message={dict.whatsapp.message} fallbackHref={localePath(lang, "/contact")} />
         <RevealObserver />
       </body>
     </html>
