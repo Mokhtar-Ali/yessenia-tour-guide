@@ -26,7 +26,7 @@ export function Dashboard() {
   const [bookings, setBookings] = useState<Booking[]>(sampleBookings);
   const [off, setOff] = useState<Set<string>>(new Set(["2026-12-24", "2026-12-25", "2026-12-31"]));
   const [tourRows, setTourRows] = useState<TourRow[]>(
-    tours.map((t) => ({ slug: t.slug, name: t.name.en, priceUsd: t.priceUsd, active: true, maxGuests: 8 })),
+    tours.map((t) => ({ slug: t.slug, name: t.name.en, priceUsd: t.priceUsd, active: true, maxGuests: 8, images: [] })),
   );
   const [policy, setPolicy] = useState("[ASK YESSENIA: cancellation and refund terms]");
 
