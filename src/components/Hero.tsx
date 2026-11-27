@@ -86,7 +86,7 @@ export function Hero({ locale, hero }: HeroProps) {
             fill
             priority
             sizes="(min-width: 1024px) 56vw, 100vw"
-            className="object-cover object-[65%_0%] lg:object-[60%_8%] lg:[mask-image:linear-gradient(to_top,transparent_0,black_14%),linear-gradient(to_right,transparent_0,black_38%)] lg:[mask-composite:intersect] lg:[-webkit-mask-composite:source-in]"
+            className="object-cover object-[65%_0%] lg:object-[45%_60%] lg:[mask-image:linear-gradient(to_top,transparent_0,black_14%),linear-gradient(to_right,transparent_0,black_38%)] lg:[mask-composite:intersect] lg:[-webkit-mask-composite:source-in]"
           />
           <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(71,10,30,0.5)_0%,rgba(71,10,30,0)_20%,rgba(71,10,30,0)_36%,rgba(71,10,30,0.9)_56%,#470a1e_100%)] lg:hidden" />
         </div>
