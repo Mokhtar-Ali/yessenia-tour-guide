@@ -75,11 +75,11 @@
       },
       {
         "q": "Can I cancel or reschedule?",
-        "a": "Placeholder. Add Yessenia's real cancellation policy here."
+        "a": "[ASK YESSENIA: cancellation policy]"
       },
       {
         "q": "Are tours private?",
-        "a": "Placeholder. Explain which tours are private and which are shared."
+        "a": "[ASK YESSENIA: which tours are private and which are shared]"
       },
       {
         "q": "What languages do you offer?",
@@ -108,6 +108,7 @@
     "included": "What's included",
     "highlights": "Highlights",
     "upTo": "Up to {n} guests",
+    "photoSlot": "Photo from Yessenia",
     "reserve": "Reserve now",
     "reserveNote": "Reserve with a 20% deposit",
     "back": "Back to tours",
@@ -135,7 +136,7 @@
     "error": "Something went wrong. Please try again.",
     "required": "Please fill in all required fields.",
     "policyTitle": "Cancellation policy",
-    "policyText": "Placeholder: Yessenia's cancellation and refund terms go here. The 20% deposit reserves your date.",
+    "policyText": "[ASK YESSENIA: cancellation and refund terms]",
     "agree": "I have read and accept the cancellation policy and I authorize the 20% deposit.",
     "signature": "Type your full name to sign",
     "signatureMismatch": "Your signature must match the full name above.",
@@ -150,8 +151,8 @@
     "eyebrow": "About",
     "title": "Hi, I'm Yessenia",
     "paragraphs": [
-      "Placeholder. Add Yessenia's story here: where she grew up, why she became a guide, and what makes her tours different.",
-      "Placeholder. Mention her team and the languages they speak."
+      "[ASK YESSENIA: her story, where she grew up, why she became a guide]",
+      "[ASK YESSENIA: her team and the languages they speak]"
     ]
   },
   "contact": {

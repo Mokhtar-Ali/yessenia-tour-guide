@@ -75,11 +75,11 @@
       },
       {
         "q": "¿Puedo cancelar o reprogramar?",
-        "a": "Ejemplo. Agregar aquí la política real de cancelación de Yessenia."
+        "a": "[ASK YESSENIA: cancellation policy]"
       },
       {
         "q": "¿Los tours son privados?",
-        "a": "Ejemplo. Explicar qué tours son privados y cuáles son compartidos."
+        "a": "[ASK YESSENIA: which tours are private and which are shared]"
       },
       {
         "q": "¿En qué idiomas ofrecen los tours?",
@@ -108,6 +108,7 @@
     "included": "Qué incluye",
     "highlights": "Lo más destacado",
     "upTo": "Hasta {n} personas",
+    "photoSlot": "Foto de Yessenia",
     "reserve": "Reservar ahora",
     "reserveNote": "Reserva con un depósito del 20%",
     "back": "Volver a tours",
@@ -135,7 +136,7 @@
     "error": "Algo salió mal. Inténtalo de nuevo.",
     "required": "Por favor completa todos los campos obligatorios.",
     "policyTitle": "Política de cancelación",
-    "policyText": "Texto provisional: aquí van los términos de cancelación y reembolso de Yessenia. El depósito del 20% reserva tu fecha.",
+    "policyText": "[ASK YESSENIA: cancellation and refund terms]",
     "agree": "He leído y acepto la política de cancelación y autorizo el depósito del 20%.",
     "signature": "Escribe tu nombre completo para firmar",
     "signatureMismatch": "Tu firma debe coincidir con el nombre completo de arriba.",
@@ -150,8 +151,8 @@
     "eyebrow": "Sobre mí",
     "title": "Hola, soy Yessenia",
     "paragraphs": [
-      "Ejemplo. Agregar aquí la historia de Yessenia: dónde creció, por qué se hizo guía y qué hace diferentes sus tours.",
-      "Ejemplo. Mencionar a su equipo y los idiomas que hablan."
+      "[ASK YESSENIA: her story, where she grew up, why she became a guide]",
+      "[ASK YESSENIA: her team and the languages they speak]"
     ]
   },
   "contact": {
