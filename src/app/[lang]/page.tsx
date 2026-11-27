@@ -67,21 +67,33 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
-          {dict.why.eyebrow}
-        </p>
-        <h2 className="font-display mt-3 max-w-3xl text-3xl font-light text-foreground sm:text-4xl">
-          <Words text={dict.why.title} />
-        </h2>
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {dict.why.items.map((item, index) => (
-            <div key={item.title} data-reveal="up" style={delay(index * 100)} className="h-full border-t-2 border-burgundy pt-6">
-              <p className="font-display text-2xl font-semibold text-foreground">{item.title}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
-            </div>
-          ))}
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">
+            {dict.why.eyebrow}
+          </p>
+          <h2 className="font-display mt-3 max-w-md text-3xl font-light text-foreground sm:text-4xl">
+            <Words text={dict.why.title} />
+          </h2>
         </div>
+        <ol className="divide-y divide-line border-y border-line">
+          {dict.why.items.map((item, index) => (
+            <li
+              key={item.title}
+              data-reveal="up"
+              style={delay(index * 80)}
+              className="grid grid-cols-[3.5rem_1fr] gap-4 py-8 sm:grid-cols-[5rem_1fr]"
+            >
+              <span className="font-display text-4xl font-light text-burgundy/40 sm:text-5xl">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <p className="font-display text-2xl font-semibold text-foreground">{item.title}</p>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="bg-burgundy-deep py-24 text-white">
@@ -118,22 +130,30 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <h2 className="font-display mt-3 text-3xl font-light text-foreground sm:text-4xl">
           <Words text={dict.testimonials.title} />
         </h2>
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
-          {dict.testimonials.items.map((item, index) => (
-            <figure
-              key={index}
-              data-reveal="up"
-              style={delay(index * 100)}
-              className="flex h-full flex-col rounded-3xl border border-line bg-white p-8"
-            >
-              <span className="font-display text-6xl leading-none text-burgundy/25">“</span>
-              <blockquote className="mt-2 flex-1 text-base leading-relaxed text-foreground/80">{item.quote}</blockquote>
-              <figcaption className="mt-6 text-sm">
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          {dict.testimonials.items.slice(0, 1).map((item) => (
+            <figure key={item.name} data-reveal="up" className="flex flex-col justify-center">
+              <span className="font-display text-8xl leading-none text-burgundy/25">“</span>
+              <blockquote className="font-display -mt-4 text-3xl font-light leading-snug text-foreground sm:text-4xl">
+                {item.quote}
+              </blockquote>
+              <figcaption className="mt-8 text-sm">
                 <span className="font-semibold text-burgundy">{item.name}</span>
                 <span className="text-muted"> · {item.from}</span>
               </figcaption>
             </figure>
           ))}
+          <div className="flex flex-col gap-8 border-l border-line pl-8">
+            {dict.testimonials.items.slice(1).map((item, index) => (
+              <figure key={item.name} data-reveal="up" style={delay((index + 1) * 120)}>
+                <blockquote className="text-sm leading-relaxed text-foreground/80">{item.quote}</blockquote>
+                <figcaption className="mt-3 text-xs">
+                  <span className="font-semibold text-burgundy">{item.name}</span>
+                  <span className="text-muted"> · {item.from}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
