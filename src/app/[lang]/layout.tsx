@@ -13,6 +13,11 @@ const display = localFont({
   display: "swap",
   src: [
     {
+      path: "../../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
       path: "../../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2",
       weight: "500",
       style: "normal",
