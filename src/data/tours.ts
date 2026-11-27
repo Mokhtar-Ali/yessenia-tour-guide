@@ -9,7 +9,7 @@ export type Tour = {
   summary: Localized;
   description: Localized;
   category: Localized;
-  /** Price per person in USD */
+  /** Price per tour in USD, the same for any group size up to maxGuests */
   priceUsd: number;
   durationHours: number;
   maxGuests: number;

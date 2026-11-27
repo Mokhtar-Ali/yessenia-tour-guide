@@ -6,9 +6,12 @@ export type PriceBreakdown = {
   balanceUsd: number;
 };
 
-/** All amounts are rounded to whole cents so deposit + balance always equals the total. */
-export function calculatePrice(pricePerPersonUsd: number, guests: number): PriceBreakdown {
-  const totalCents = Math.round(pricePerPersonUsd * guests * 100);
+/**
+ * Tour prices are per tour, not per person: the total is the same for 1 guest or a full group.
+ * Amounts are rounded to whole cents so deposit + balance always equals the total.
+ */
+export function calculatePrice(priceUsd: number): PriceBreakdown {
+  const totalCents = Math.round(priceUsd * 100);
   const depositCents = Math.round(totalCents * DEPOSIT_RATE);
   return {
     totalUsd: totalCents / 100,

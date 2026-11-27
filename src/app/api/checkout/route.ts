@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   }
 
   // Price is always recomputed on the server from the tour data. The client never sets the amount.
-  const price = calculatePrice(tour.priceUsd, guests);
+  const price = calculatePrice(tour.priceUsd);
   const reference = newReference();
   const origin = new URL(request.url).origin;
 

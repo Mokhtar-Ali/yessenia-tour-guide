@@ -36,7 +36,7 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
 
   const tour = tours.find((item) => item.slug === slug);
   const guestCount = tour ? Math.min(guests, tour.maxGuests) : guests;
-  const price = tour ? calculatePrice(tour.priceUsd, guestCount) : null;
+  const price = tour ? calculatePrice(tour.priceUsd) : null;
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -175,7 +175,7 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">{tour.name}</dt>
                 <dd className="font-semibold">
-                  {guestCount} × {formatUsd(tour.priceUsd)}
+                  {formatUsd(tour.priceUsd)}
                 </dd>
               </div>
               <div className="flex justify-between border-t border-line pt-3">
