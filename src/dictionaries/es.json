@@ -47,6 +47,7 @@
     "title": "Acompáñanos por un día"
   },
   "testimonials": {
+    "ready": false,
     "eyebrow": "Palabras amables",
     "title": "Los viajeros lo dicen mejor",
     "items": [

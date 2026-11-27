@@ -47,6 +47,7 @@
     "title": "Come along for a day with us"
   },
   "testimonials": {
+    "ready": false,
     "eyebrow": "Kind words",
     "title": "Travelers say it best",
     "items": [
