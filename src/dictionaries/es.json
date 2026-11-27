@@ -23,7 +23,7 @@
     { "value": "5.000+", "label": "Viajeros felices" },
     { "value": "12", "label": "Tours curados" },
     { "value": "2", "label": "Idiomas" },
-    { "value": "30%", "label": "Depósito para reservar" }
+    { "value": "20%", "label": "Depósito para reservar" }
   ],
   "featured": {
     "eyebrow": "Experiencias destacadas",
@@ -35,7 +35,7 @@
     "title": "Los detalles hacen un gran viaje",
     "items": [
       { "title": "Experiencia local", "text": "Nacida y criada aquí. Recibes las historias que ninguna guía tiene." },
-      { "title": "Precios justos y claros", "text": "Sin sorpresas. Reserva con un depósito del 30% y paga el resto el día del tour." },
+      { "title": "Precios justos y claros", "text": "Sin sorpresas. Reserva con un depósito del 20% y paga el resto en efectivo o por PayPal cuando nos veamos." },
       { "title": "Un equipo real", "text": "Guías y conductores de confianza, para que tu día fluya desde la recogida hasta la despedida." },
       { "title": "Inglés y español", "text": "Tours en tu idioma, para viajeros, familias y grupos." }
     ]
@@ -57,7 +57,7 @@
     "eyebrow": "Bueno saber",
     "title": "Preguntas frecuentes",
     "items": [
-      { "q": "¿Cómo funciona el depósito?", "a": "Pagas el 30% en línea para reservar tu fecha. El 70% restante se paga el día del tour." },
+      { "q": "¿Cómo funciona el depósito?", "a": "Pagas el 20% en línea para reservar tu fecha. El 80% restante se paga en efectivo o por PayPal cuando conozcas a tu guía." },
       { "q": "¿Puedo cancelar o reprogramar?", "a": "Ejemplo. Agregar aquí la política real de cancelación de Yessenia." },
       { "q": "¿Los tours son privados?", "a": "Ejemplo. Explicar qué tours son privados y cuáles son compartidos." },
       { "q": "¿En qué idiomas ofrecen los tours?", "a": "Los tours están disponibles en inglés y español." }
@@ -85,7 +85,7 @@
     "highlights": "Lo más destacado",
     "upTo": "Hasta {n} personas",
     "reserve": "Reservar ahora",
-    "reserveNote": "Reserva con un depósito del 30%",
+    "reserveNote": "Reserva con un depósito del 20%",
     "back": "Volver a tours",
     "related": "También te puede gustar"
   },
@@ -101,7 +101,7 @@
     "notes": "Notas (hotel, solicitudes especiales)",
     "summary": "Resumen",
     "total": "Total",
-    "deposit": "Depósito de hoy (30%)",
+    "deposit": "Depósito de hoy (20%)",
     "balance": "Saldo el día del tour",
     "pay": "Pagar depósito",
     "processing": "Procesando...",

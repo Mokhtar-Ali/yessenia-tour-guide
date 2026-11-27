@@ -23,7 +23,7 @@
     { "value": "5,000+", "label": "Happy travelers" },
     { "value": "12", "label": "Curated tours" },
     { "value": "2", "label": "Languages" },
-    { "value": "30%", "label": "Deposit to reserve" }
+    { "value": "20%", "label": "Deposit to reserve" }
   ],
   "featured": {
     "eyebrow": "Signature experiences",
@@ -35,7 +35,7 @@
     "title": "Small details make a big trip",
     "items": [
       { "title": "Local expertise", "text": "Born and raised here. You get the stories no guidebook has." },
-      { "title": "Fair, clear pricing", "text": "No surprises. Reserve with a 30% deposit and pay the rest on the day." },
+      { "title": "Fair, clear pricing", "text": "No surprises. Reserve with a 20% deposit and pay the rest in cash or PayPal when we meet." },
       { "title": "A real team", "text": "Trusted guides and drivers, so your day runs smoothly from pickup to goodbye." },
       { "title": "English and Spanish", "text": "Tours in your language, for travelers, families and groups." }
     ]
@@ -57,7 +57,7 @@
     "eyebrow": "Good to know",
     "title": "Frequently asked questions",
     "items": [
-      { "q": "How does the deposit work?", "a": "You pay 30% online to reserve your date. The remaining 70% is paid on the day of the tour." },
+      { "q": "How does the deposit work?", "a": "You pay 20% online to reserve your date. The remaining 80% is paid in cash or PayPal when you meet your guide." },
       { "q": "Can I cancel or reschedule?", "a": "Placeholder. Add Yessenia's real cancellation policy here." },
       { "q": "Are tours private?", "a": "Placeholder. Explain which tours are private and which are shared." },
       { "q": "What languages do you offer?", "a": "Tours are available in English and Spanish." }
@@ -85,7 +85,7 @@
     "highlights": "Highlights",
     "upTo": "Up to {n} guests",
     "reserve": "Reserve now",
-    "reserveNote": "Reserve with a 30% deposit",
+    "reserveNote": "Reserve with a 20% deposit",
     "back": "Back to tours",
     "related": "You may also like"
   },
@@ -101,7 +101,7 @@
     "notes": "Notes (hotel, special requests)",
     "summary": "Summary",
     "total": "Total",
-    "deposit": "Deposit due today (30%)",
+    "deposit": "Deposit due today (20%)",
     "balance": "Balance due on the day",
     "pay": "Pay deposit",
     "processing": "Processing...",

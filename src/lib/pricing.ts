@@ -1,4 +1,4 @@
-export const DEPOSIT_RATE = 0.3;
+export const DEPOSIT_RATE = 0.2;
 
 export type PriceBreakdown = {
   totalUsd: number;
