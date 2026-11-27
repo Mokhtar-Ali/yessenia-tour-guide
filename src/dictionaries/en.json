@@ -253,12 +253,17 @@
     "guests": "Guests",
     "summaryTitle": "Your itinerary",
     "total": "Total for these tours",
-    "note": "Prices are per tour, whatever the group size. Send it to Yessenia and she will get back to you.",
-    "send": "Send to Yessenia",
+    "note": "Prices are per tour, whatever the group size. Yessenia will contact you to confirm your plan and take your deposit.",
+    "send": "Send my itinerary",
     "clear": "Clear all",
     "remove": "Remove day",
-    "messageIntro": "Hi Yessenia, I would like to plan this itinerary:",
-    "messageGuests": "Guests",
-    "messageTotal": "Total"
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone / WhatsApp",
+    "sending": "Sending...",
+    "error": "Something went wrong. Please try again.",
+    "sentTitle": "Itinerary sent",
+    "sentText": "Yessenia has your plan and will reply to {email}.",
+    "again": "Plan another"
   }
 }

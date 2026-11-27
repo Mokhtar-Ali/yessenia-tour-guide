@@ -4,7 +4,7 @@ import { ItineraryBuilder } from "@/components/ItineraryBuilder";
 import { ToursGrid } from "@/components/ToursGrid";
 import { Words } from "@/components/words";
 import { tours } from "@/data/tours";
-import { getDictionary, isLocale, localePath } from "@/lib/i18n";
+import { getDictionary, isLocale } from "@/lib/i18n";
 import { delay } from "@/lib/reveal";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/tours">): Promise<Metadata> {
@@ -49,7 +49,6 @@ export default async function ToursPage({ params }: PageProps<"/[lang]/tours">) 
               locale={lang}
               tours={tours.map((t) => ({ slug: t.slug, name: t.name[lang], priceUsd: t.priceUsd }))}
               labels={dict.itinerary}
-              contactHref={localePath(lang, "/contact")}
             />
           </div>
         </div>

@@ -4,7 +4,6 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { useOffDays } from "@/lib/availability";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { formatUsd } from "@/lib/pricing";
-import { whatsappHref } from "@/lib/whatsapp";
 
 type Option = { slug: string; name: string; priceUsd: number };
 type Slot = { day?: string; night?: string };
@@ -17,18 +16,18 @@ export function ItineraryBuilder({
   locale,
   tours,
   labels,
-  contactHref,
 }: {
   locale: Locale;
   tours: Option[];
   labels: Dictionary["itinerary"];
-  contactHref: string;
 }) {
   const today = useSyncExternalStore(noopSubscribe, todayIso, () => "");
   const [off] = useOffDays();
   const [monthOffset, setMonthOffset] = useState(0);
   const [plan, setPlan] = useState<Record<string, Slot>>({});
   const [guests, setGuests] = useState(2);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [sentTo, setSentTo] = useState("");
 
   const loc = locale === "es" ? "es-CO" : "en-US";
   const base = today ? new Date(`${today.slice(0, 7)}-01T12:00:00`) : null;
@@ -58,20 +57,34 @@ export function ItineraryBuilder({
   const setSlot = (iso: string, part: keyof Slot, slug: string) =>
     setPlan((cur) => ({ ...cur, [iso]: { ...cur[iso], [part]: slug || undefined } }));
 
-  const message = [
-    labels.messageIntro,
-    ...dates
-      .filter((d) => plan[d].day || plan[d].night)
-      .map((d) => {
-        const parts = [
-          plan[d].day ? `${labels.day}: ${byslug(plan[d].day)?.name}` : "",
-          plan[d].night ? `${labels.night}: ${byslug(plan[d].night)?.name}` : "",
-        ].filter(Boolean);
-        return `${fmt(d)} - ${parts.join(" / ")}`;
-      }),
-    `${labels.messageGuests}: ${guests}`,
-    `${labels.messageTotal}: ${formatUsd(total)}`,
-  ].join("\n");
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/itinerary", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.get("name"),
+          email: form.get("email"),
+          phone: form.get("phone"),
+          guests,
+          lang: locale,
+          days: dates.map((d) => ({ date: d, day: plan[d].day, night: plan[d].night })),
+        }),
+      });
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+      setSentTo(String(form.get("email")));
+      setPlan({});
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
 
   const select = "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-burgundy focus:ring-4 focus:ring-burgundy/10";
 
@@ -129,7 +142,13 @@ export function ItineraryBuilder({
       </div>
 
       <div className="space-y-4">
-        {dates.length === 0 ? (
+        {status === "sent" ? (
+          <div className="rounded-3xl bg-burgundy-deep p-8 text-white">
+            <h3 className="text-2xl font-semibold">{labels.sentTitle}</h3>
+            <p className="mt-3 text-sm text-white/80">{labels.sentText.replace("{email}", sentTo)}</p>
+            <button type="button" onClick={() => setStatus("idle")} className="mt-6 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold hover:bg-white/10">{labels.again}</button>
+          </div>
+        ) : dates.length === 0 ? (
           <p className="rounded-3xl border border-dashed border-burgundy/40 bg-white p-8 text-sm text-muted">{labels.empty}</p>
         ) : (
           dates.map((iso) => (
@@ -155,7 +174,7 @@ export function ItineraryBuilder({
           ))
         )}
 
-        {chosen.length > 0 && (
+        {status !== "sent" && chosen.length > 0 && (
           <div className="rounded-3xl bg-burgundy-deep p-6 text-white">
             <h3 className="text-lg font-semibold">{labels.summaryTitle}</h3>
             <ul className="mt-4 space-y-2 text-sm text-white/85">
@@ -174,15 +193,32 @@ export function ItineraryBuilder({
               <span>{labels.total}</span>
               <span>{formatUsd(total)}</span>
             </p>
-            <label className="mt-4 flex items-center gap-3 text-sm text-white/85">
-              {labels.guests}
-              <input type="number" min={1} value={guests} onChange={(e) => setGuests(Math.max(1, Number(e.target.value) || 1))} className="w-20 rounded-lg border border-white/30 bg-transparent px-3 py-1.5 text-white outline-none focus:border-white" />
-            </label>
-            <p className="mt-3 text-xs text-white/60">{labels.note}</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <a href={whatsappHref(contactHref, message)} target="_blank" rel="noopener noreferrer" className="btn-signal rounded-full px-6 py-3 text-sm font-semibold">{labels.send}</a>
-              <button type="button" onClick={() => setPlan({})} className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold hover:bg-white/10">{labels.clear}</button>
-            </div>
+            <form onSubmit={onSubmit} className="mt-5 space-y-3">
+              <label className="flex items-center gap-3 text-sm text-white/85">
+                {labels.guests}
+                <input type="number" min={1} value={guests} onChange={(e) => setGuests(Math.max(1, Number(e.target.value) || 1))} className="w-20 rounded-lg border border-white/30 bg-transparent px-3 py-1.5 text-white outline-none focus:border-white" />
+              </label>
+              {(
+                [
+                  ["name", labels.name, "text", "name"],
+                  ["email", labels.email, "email", "email"],
+                  ["phone", labels.phone, "tel", "tel"],
+                ] as const
+              ).map(([key, text, type, auto]) => (
+                <label key={key} className="block text-xs font-semibold uppercase tracking-widest text-white/70">
+                  {text}
+                  <input name={key} type={type} required autoComplete={auto} className="mt-1.5 w-full rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-sm normal-case tracking-normal text-white outline-none transition focus:border-white focus:bg-white/15" />
+                </label>
+              ))}
+              <p className="text-xs text-white/60">{labels.note}</p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <button type="submit" disabled={status === "sending"} className="btn-signal rounded-full px-6 py-3 text-sm font-semibold disabled:opacity-60">
+                  {status === "sending" ? labels.sending : labels.send}
+                </button>
+                <button type="button" onClick={() => setPlan({})} className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold hover:bg-white/10">{labels.clear}</button>
+              </div>
+              {status === "error" && <p className="text-sm text-white">{labels.error}</p>}
+            </form>
           </div>
         )}
       </div>

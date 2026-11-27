@@ -253,12 +253,17 @@
     "guests": "Personas",
     "summaryTitle": "Tu itinerario",
     "total": "Total de estos tours",
-    "note": "Los precios son por tour, sin importar el tamaño del grupo. Envíaselo a Yessenia y ella te responderá.",
-    "send": "Enviar a Yessenia",
+    "note": "Los precios son por tour, sin importar el tamaño del grupo. Yessenia te contactará para confirmar tu plan y recibir tu depósito.",
+    "send": "Enviar mi itinerario",
     "clear": "Borrar todo",
     "remove": "Quitar día",
-    "messageIntro": "Hola Yessenia, me gustaría planear este itinerario:",
-    "messageGuests": "Personas",
-    "messageTotal": "Total"
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Teléfono / WhatsApp",
+    "sending": "Enviando...",
+    "error": "Algo salió mal. Inténtalo de nuevo.",
+    "sentTitle": "Itinerario enviado",
+    "sentText": "Yessenia tiene tu plan y te responderá a {email}.",
+    "again": "Planear otro"
   }
 }
