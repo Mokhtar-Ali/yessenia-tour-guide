@@ -19,7 +19,8 @@ async function getYear() {
 export async function Footer({ locale, dict }: FooterProps) {
   const year = await getYear();
   const wa = whatsappHref(localePath(locale, "/contact"), dict.whatsapp.message);
-  const link = "text-white/75 transition hover:text-white";
+  const link = "group inline-flex items-center gap-2 text-lg font-medium text-white/80 transition hover:text-white";
+  const arrow = <span aria-hidden="true" className="-translate-x-2 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100">→</span>;
   const circle =
     "flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:-translate-y-0.5 hover:border-white hover:text-white";
   return (
@@ -47,25 +48,25 @@ export async function Footer({ locale, dict }: FooterProps) {
 
         <nav aria-label="Footer">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">{dict.footer.explore}</p>
-          <ul className="mt-5 space-y-3 text-base">
-            <li><Link href={localePath(locale, "/tours")} className={link}>{dict.nav.tours}</Link></li>
-            <li><Link href={`${localePath(locale, "/tours")}#itinerary`} className={link}>{dict.featured.makeItinerary}</Link></li>
-            <li><Link href={localePath(locale, "/about")} className={link}>{dict.nav.about}</Link></li>
-            <li><Link href={localePath(locale, "/contact")} className={link}>{dict.nav.contact}</Link></li>
+          <ul className="mt-6 space-y-4">
+            <li><Link href={localePath(locale, "/tours")} className={link}>{dict.nav.tours} {arrow}</Link></li>
+            <li><Link href={`${localePath(locale, "/tours")}#itinerary`} className={link}>{dict.featured.makeItinerary} {arrow}</Link></li>
+            <li><Link href={localePath(locale, "/about")} className={link}>{dict.nav.about} {arrow}</Link></li>
+            <li><Link href={localePath(locale, "/contact")} className={link}>{dict.nav.contact} {arrow}</Link></li>
           </ul>
         </nav>
 
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">{dict.nav.contact}</p>
-          <ul className="mt-5 space-y-3 text-base">
-            <li><a href={wa} className={link}>WhatsApp</a></li>
-            <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener" className={link}>Instagram</a></li>
-            <li className="text-white/55">Medellín, Colombia</li>
+          <ul className="mt-6 space-y-4">
+            <li><a href={wa} className={link}>WhatsApp {arrow}</a></li>
+            <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener" className={link}>Instagram {arrow}</a></li>
+            <li className="text-lg text-white/55">Medellín, Colombia</li>
           </ul>
         </div>
 
         <div className="md:text-right">
-          <a href="#top" className="inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-white">
+          <a href="#top" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm text-white/80 transition hover:-translate-y-0.5 hover:border-white hover:text-white">
             {dict.footer.top} <span aria-hidden="true">↑</span>
           </a>
         </div>
@@ -73,9 +74,9 @@ export async function Footer({ locale, dict }: FooterProps) {
 
       <p
         aria-hidden="true"
-        className="font-display pointer-events-none select-none whitespace-nowrap px-5 text-center text-[22vw] font-semibold leading-[0.8] text-white/[0.05] sm:px-8"
+        className="font-display pointer-events-none select-none whitespace-nowrap px-5 pb-6 text-center text-[10.5vw] font-semibold leading-[1.1] text-white/[0.05] sm:px-8"
       >
-        Say Yes
+        {dict.brand.name}
       </p>
 
       <div className="border-t border-white/10">
