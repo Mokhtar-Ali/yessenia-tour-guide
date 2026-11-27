@@ -4,11 +4,30 @@ import { CountUp } from "@/components/CountUp";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { ScrollRevealText } from "@/components/ScrollRevealText";
+import { InstagramFeed } from "@/components/InstagramFeed";
 import { ToursCarousel } from "@/components/ToursCarousel";
 import { Words } from "@/components/words";
+import { YouTubeFacade } from "@/components/YouTubeFacade";
 import { tours } from "@/data/tours";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 import { delay } from "@/lib/reveal";
+
+/** Posts and reels from Yessenia's Instagram, shown with Instagram's official embed. The first one is her trip planning reel. */
+const instagramCodes = [
+  "DVw_S8ikU6O",
+  "DexQb4jp-Mb",
+  "Dd2adNzlU8H",
+  "DefnCJEkQhC",
+  "DgJV-3gFTxY",
+  "DgGx252lfLX",
+  "DgBc0hGlZkk",
+  "Dfn21MpFemP",
+  "Df3MxEHFR-H",
+  "Dce_9-4lRI4",
+  "DbzWF5-lYcP",
+  "DbEsHWKlYwc",
+  "DZTAK-glAQK",
+];
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -100,17 +119,21 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               data-reveal="img"
               className="aspect-video overflow-hidden rounded-3xl border border-white/15"
             >
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/UIu95uh2Z7E?start=9&rel=0"
-                title="Yessenia tour video"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="h-full w-full"
-              />
+              <YouTubeFacade videoId="UIu95uh2Z7E" start={9} title="Yessenia tour video" playLabel={dict.video.play} />
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <h2 className="font-display text-3xl font-light text-foreground sm:text-4xl">
+          <Words text={dict.instagram.title} />
+        </h2>
+        <p data-reveal="up" style={delay(200)} className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+          {dict.instagram.text}
+        </p>
+        <div data-reveal="up" style={delay(300)} className="mt-10">
+          <InstagramFeed codes={instagramCodes} title={dict.instagram.title} />
         </div>
       </section>
 

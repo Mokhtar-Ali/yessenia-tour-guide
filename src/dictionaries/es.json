@@ -44,7 +44,12 @@
   },
   "video": {
     "eyebrow": "En tour",
-    "title": "Acompáñanos por un día"
+    "title": "Acompáñanos por un día",
+    "play": "Reproducir video"
+  },
+  "instagram": {
+    "title": "Días reales con huéspedes reales",
+    "text": "Momentos de sus tours recientes y sus consejos para planear tu viaje, directo desde Instagram."
   },
   "testimonials": {
     "ready": false,

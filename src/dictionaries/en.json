@@ -44,7 +44,12 @@
   },
   "video": {
     "eyebrow": "On tour",
-    "title": "Come along for a day with us"
+    "title": "Come along for a day with us",
+    "play": "Play video"
+  },
+  "instagram": {
+    "title": "Real days with real guests",
+    "text": "Moments from recent tours and her tips for planning your trip, straight from Instagram."
   },
   "testimonials": {
     "ready": false,
