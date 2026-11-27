@@ -26,7 +26,7 @@ export function TourCard({ tour, locale, labels, index = 0 }: TourCardProps) {
       <div
         data-reveal="img"
         style={delay((index % 3) * 120)}
-        className="relative aspect-[5/4] overflow-hidden bg-gradient-to-br from-burgundy via-burgundy-deep to-black"
+        className="relative aspect-[5/4] overflow-hidden bg-blush"
       >
         {tour.image ? (
           <Image
@@ -37,9 +37,7 @@ export function TourCard({ tour, locale, labels, index = 0 }: TourCardProps) {
             className="object-cover transition duration-700 group-hover:scale-105"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-6xl text-white/30" aria-hidden="true">
-            ✦
-          </div>
+          <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">{labels.photoSlot}</div>
         )}
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-burgundy">
           {tour.category[locale]}
@@ -50,7 +48,7 @@ export function TourCard({ tour, locale, labels, index = 0 }: TourCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h3 className="font-display text-2xl font-semibold leading-snug text-foreground">{tour.name[locale]}</h3>
+        <h3 className="text-2xl font-semibold leading-snug text-foreground">{tour.name[locale]}</h3>
         <p className="mt-2 text-sm font-medium text-burgundy">{tour.summary[locale]}</p>
         <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted">{tour.description[locale]}</p>
         <p className="mt-4 text-xs font-semibold text-foreground/70">

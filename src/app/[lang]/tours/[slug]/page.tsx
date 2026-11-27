@@ -40,7 +40,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
           <p data-reveal="up" className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
             {tour.category[lang]}
           </p>
-          <h1 className="font-display mt-3 max-w-4xl text-5xl font-light leading-[1.05] sm:text-7xl">
+          <h1 className="mt-3 max-w-4xl text-5xl font-light leading-[1.05] sm:text-7xl">
             <Words text={tour.name[lang]} />
           </h1>
           <p data-reveal="up" style={delay(250)} className="mt-6 max-w-2xl text-lg text-white/75">
@@ -56,13 +56,13 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
           </p>
 
           <div>
-            <h2 className="font-display text-3xl font-semibold text-foreground">
+            <h2 className="text-3xl font-semibold text-foreground">
               <Words text={dict.tour.highlights} />
             </h2>
             <ul data-reveal="up" style={delay(200)} className="mt-5 grid gap-3 sm:grid-cols-2">
               {tour.highlights[lang].map((item) => (
                 <li key={item} className="flex items-start gap-3 rounded-2xl bg-blush px-5 py-4 text-sm font-medium text-burgundy-deep">
-                  <span className="text-burgundy">✦</span>
+                  <span className="text-burgundy">–</span>
                   {item}
                 </li>
               ))}
@@ -70,7 +70,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
           </div>
 
           <div>
-            <h2 className="font-display text-3xl font-semibold text-foreground">
+            <h2 className="text-3xl font-semibold text-foreground">
               <Words text={dict.tour.included} />
             </h2>
             <ul data-reveal="up" style={delay(200)} className="mt-5 space-y-3">
@@ -121,7 +121,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
 
       <section className="bg-blush py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="font-display text-4xl font-semibold text-foreground">
+          <h2 className="text-4xl font-semibold text-foreground">
             <Words text={dict.tour.related} />
           </h2>
           <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
