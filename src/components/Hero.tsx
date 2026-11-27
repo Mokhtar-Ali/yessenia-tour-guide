@@ -78,16 +78,17 @@ export function Hero({ locale, hero }: HeroProps) {
         <div
           data-reveal="img"
           style={delay(300)}
-          className="relative z-10 mx-auto aspect-[4/5] w-full max-w-sm lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:aspect-auto lg:w-[56%] lg:max-w-none"
+          className="absolute inset-0 -z-[1] lg:inset-y-0 lg:left-auto lg:right-0 lg:z-10 lg:w-[56%]"
         >
           <Image
             src={media("about me.jpeg")}
             alt="Yessenia"
             fill
             priority
-            sizes="(min-width: 1024px) 54vw, 90vw"
-            className="object-cover object-top [mask-image:linear-gradient(to_top,transparent_0,black_14%),linear-gradient(to_right,transparent_0,black_38%)] [mask-composite:intersect] [-webkit-mask-composite:source-in] lg:object-[60%_8%]"
+            sizes="(min-width: 1024px) 56vw, 100vw"
+            className="object-cover object-[65%_0%] lg:object-[60%_8%] lg:[mask-image:linear-gradient(to_top,transparent_0,black_14%),linear-gradient(to_right,transparent_0,black_38%)] lg:[mask-composite:intersect] lg:[-webkit-mask-composite:source-in]"
           />
+          <div className="absolute inset-0 bg-gradient-to-b from-burgundy-deep/90 via-burgundy-deep/55 to-burgundy-deep/85 lg:hidden" />
         </div>
       </div>
     </section>

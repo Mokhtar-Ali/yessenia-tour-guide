@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FaqGrid } from "@/components/FaqGrid";
 import { Hero } from "@/components/Hero";
 import { MemoriesBoard } from "@/components/MemoriesBoard";
 import { TalkingVideos } from "@/components/TalkingVideos";
@@ -142,21 +143,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </section>
       )}
 
-      <section className="bg-blush py-24">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8">
-          <h2 className="text-3xl font-light text-foreground sm:text-4xl">
+      <section className="bg-blush py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">{dict.faq.eyebrow}</p>
+          <h2 className="mt-3 max-w-2xl text-3xl font-light text-foreground sm:text-5xl">
             <Words text={dict.faq.title} />
           </h2>
-          <div data-reveal="up" style={delay(250)} className="mt-10 divide-y divide-line border-y border-line">
-            {dict.faq.items.map((item) => (
-              <details key={item.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">
-                  {item.q}
-                  <span className="text-2xl text-burgundy transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{item.a}</p>
-              </details>
-            ))}
+          <div data-reveal="up" style={delay(250)} className="mt-10">
+            <FaqGrid items={dict.faq.items} />
           </div>
         </div>
       </section>
