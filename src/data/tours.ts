@@ -155,6 +155,57 @@ export const tours: Tour[] = [
       es: ["Esculturas de Botero", "Centro histórico", "Historias locales"],
     },
   },
+  {
+    slug: "medellin-nightlife-tour",
+    name: { en: "Medellín Nightlife Tour", es: "Tour de Vida Nocturna de Medellín" },
+    summary: {
+      en: "Go out in El Poblado safely, with a guide who knows the scene.",
+      es: "Sal por El Poblado con seguridad, con una guía que conoce el ambiente.",
+    },
+    description: {
+      en: "A guided night out with Yessenia: the best spots for music, drinks and dancing, with safe rides between stops and a local who makes sure you have a great time.",
+      es: "Una noche guiada con Yessenia: los mejores sitios para música, tragos y baile, con transporte seguro entre paradas y una local que se asegura de que la pases genial.",
+    },
+    category: { en: "Nightlife", es: "Vida nocturna" },
+    priceUsd: 90,
+    durationHours: 5,
+    maxGuests: 10,
+    meetingPoint: { en: "El Poblado, shared after booking", es: "El Poblado, compartido tras reservar" },
+    included: {
+      en: ["Local guide", "Safe rides between stops", "Entry to the venues"],
+      es: ["Guía local", "Transporte seguro entre paradas", "Entrada a los lugares"],
+    },
+    highlights: {
+      en: ["Local bars and music", "Dancing", "Safe from start to finish"],
+      es: ["Bares y música local", "Baile", "Seguro de principio a fin"],
+    },
+    featured: true,
+  },
+  {
+    slug: "salsa-night-out",
+    name: { en: "Salsa Night Out", es: "Noche de Salsa" },
+    summary: {
+      en: "Learn a few steps, then dance the night away.",
+      es: "Aprende unos pasos y baila toda la noche.",
+    },
+    description: {
+      en: "Start with a short salsa lesson, then head out with Yessenia to a local dance spot. No experience needed, just good energy.",
+      es: "Empieza con una clase corta de salsa y sal con Yessenia a un sitio de baile local. No necesitas experiencia, solo buena energía.",
+    },
+    category: { en: "Nightlife", es: "Vida nocturna" },
+    priceUsd: 80,
+    durationHours: 4,
+    maxGuests: 10,
+    meetingPoint: { en: "El Poblado, shared after booking", es: "El Poblado, compartido tras reservar" },
+    included: {
+      en: ["Local guide", "Salsa lesson", "Safe ride back"],
+      es: ["Guía local", "Clase de salsa", "Transporte seguro de regreso"],
+    },
+    highlights: {
+      en: ["Beginner-friendly lesson", "Local dance spot", "Safe ride back"],
+      es: ["Clase para principiantes", "Sitio de baile local", "Regreso seguro"],
+    },
+  },
 ];
 
 export function getTour(slug: string): Tour | undefined {
