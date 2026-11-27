@@ -148,3 +148,19 @@ body {
 .rv [data-reveal="img"]:not(.is-in) img {
   transform: scale(1.12);
 }
+
+/* Memories board: slow drift on every tile, a pop when the viewer opens. */
+@keyframes memory-float {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--tilt, 0deg) * -0.6)); }
+}
+@keyframes memory-zoom {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+.memory-zoom { animation: memory-zoom 0.25s ease-out; }
+.memory-tile:hover, .memory-tile:focus-visible { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .memory-tile { animation: none !important; }
+  .memory-zoom { animation: none; }
+}

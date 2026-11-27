@@ -31,7 +31,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <TalkingVideos
             play={dict.talk.play}
             open={dict.talk.open}
-            items={["DSLTwBVEX1T", "DVw_S8ikU6O", "DfTKPQ7lYO8"].map((code, i) => ({ code, label: dict.talk.items[i] }))}
+            items={["DSLTwBVEX1T", "DVw_S8ikU6O", "DfTKPQ7lYO8"].map((code, i) => ({ code, label: dict.talk.items[i], poster: `/images/memories/full/${["m07", "m19", "m54"][i]}.webp` }))}
           />
         </div>
       </section>
