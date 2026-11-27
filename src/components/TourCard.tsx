@@ -37,7 +37,7 @@ export function TourCard({ tour, locale, labels, index = 0 }: TourCardProps) {
             className="object-cover transition duration-700 group-hover:scale-105"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-6xl text-gold/40" aria-hidden="true">
+          <div className="absolute inset-0 flex items-center justify-center text-6xl text-white/30" aria-hidden="true">
             ✦
           </div>
         )}

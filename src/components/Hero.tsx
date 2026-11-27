@@ -30,7 +30,7 @@ export function Hero({ locale, hero }: HeroProps) {
       />
       <motion.div
         aria-hidden="true"
-        className="absolute -right-24 top-1/4 -z-10 h-[34rem] w-[34rem] rounded-full bg-gold/20 blur-3xl"
+        className="absolute -right-24 top-1/4 -z-10 h-[34rem] w-[34rem] rounded-full bg-white/10 blur-3xl"
         animate={reduce ? undefined : { scale: [1, 1.15, 1], opacity: [0.5, 0.8, 0.5] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -55,7 +55,7 @@ export function Hero({ locale, hero }: HeroProps) {
         <div data-reveal="up" style={delay(650)} className="mt-10 flex flex-wrap gap-4">
           <Link
             href={localePath(locale, "/tours")}
-            className="rounded-full bg-white px-8 py-4 font-semibold text-burgundy transition hover:-translate-y-0.5 hover:bg-gold hover:text-burgundy-deep"
+            className="btn-signal rounded-full px-8 py-4 font-semibold"
           >
             {hero.cta}
           </Link>

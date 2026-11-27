@@ -37,7 +37,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
           <Link href={localePath(lang, "/tours")} className="text-sm text-white/70 transition hover:text-white">
             ← {dict.tour.back}
           </Link>
-          <p data-reveal="up" className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+          <p data-reveal="up" className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
             {tour.category[lang]}
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-5xl font-semibold leading-[1.05] sm:text-7xl">
@@ -62,7 +62,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
             <ul data-reveal="up" style={delay(200)} className="mt-5 grid gap-3 sm:grid-cols-2">
               {tour.highlights[lang].map((item) => (
                 <li key={item} className="flex items-start gap-3 rounded-2xl bg-blush px-5 py-4 text-sm font-medium text-burgundy-deep">
-                  <span className="text-gold">✦</span>
+                  <span className="text-burgundy">✦</span>
                   {item}
                 </li>
               ))}
@@ -109,7 +109,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
 
               <Link
                 href={checkoutHref}
-                className="mt-8 block rounded-full bg-burgundy px-6 py-4 text-center font-semibold text-white transition hover:-translate-y-0.5 hover:bg-burgundy-deep"
+                className="btn-signal mt-8 block rounded-full px-6 py-4 text-center font-semibold"
               >
                 {dict.tour.reserve}
               </Link>

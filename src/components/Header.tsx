@@ -81,9 +81,7 @@ export function Header({ locale, nav, brand }: HeaderProps) {
           </Link>
           <Link
             href={localePath(locale, "/tours")}
-            className={`hidden rounded-full px-5 py-2.5 text-sm font-semibold transition sm:inline-block ${
-              light ? "bg-white text-burgundy hover:bg-gold" : "bg-burgundy text-white hover:bg-burgundy-deep"
-            }`}
+            className="btn-signal hidden rounded-full px-5 py-2.5 text-sm font-semibold sm:inline-block"
           >
             {nav.book}
           </Link>
@@ -116,7 +114,7 @@ export function Header({ locale, nav, brand }: HeaderProps) {
           <Link
             href={localePath(locale, "/tours")}
             onClick={() => setOpen(false)}
-            className="mt-3 block rounded-full bg-burgundy px-5 py-3 text-center font-semibold text-white"
+            className="btn-signal mt-3 block rounded-full px-5 py-3 text-center font-semibold"
           >
             {nav.book}
           </Link>

@@ -22,7 +22,7 @@ export default async function ToursPage({ params }: PageProps<"/[lang]/tours">) 
     <>
       <section className="bg-burgundy-deep pb-20 pt-40 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+          <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
             {dict.toursPage.eyebrow}
           </p>
           <h1 className="font-display mt-3 max-w-3xl text-5xl font-semibold sm:text-7xl">

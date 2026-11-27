@@ -157,7 +157,7 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="mt-8 w-full rounded-full bg-burgundy px-6 py-4 font-semibold text-white transition hover:bg-burgundy-deep disabled:opacity-60"
+            className="mt-8 w-full btn-signal rounded-full px-6 py-4 font-semibold disabled:opacity-60"
           >
             {status === "sending" ? labels.processing : labels.pay}
           </button>

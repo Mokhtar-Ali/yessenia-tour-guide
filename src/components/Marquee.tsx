@@ -11,7 +11,7 @@ export function Marquee({ items }: MarqueeProps) {
         {[...row, ...row].map((item, index) => (
           <span key={`${item}-${index}`} className="flex items-center gap-10 font-display text-3xl font-semibold text-burgundy">
             {item}
-            <span className="text-gold">✦</span>
+            <span className="text-white/40">✦</span>
           </span>
         ))}
       </div>

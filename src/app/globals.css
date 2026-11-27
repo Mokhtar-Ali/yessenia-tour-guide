@@ -52,6 +52,24 @@ body {
   display: none;
 }
 
+/* The one signal color: gold means "book this". Nothing else on the site is gold. */
+.btn-signal {
+  background: var(--gold);
+  color: var(--burgundy-deep);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.25s ease;
+}
+
+.btn-signal:hover {
+  background: #d8b45f;
+  transform: translateY(-2px);
+}
+
+.btn-signal:active {
+  transform: translateY(0) scale(0.98);
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);

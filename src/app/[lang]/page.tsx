@@ -86,7 +86,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <section className="bg-burgundy-deep py-24 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+          <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
             {dict.video.eyebrow}
           </p>
           <h2 className="font-display mt-3 text-5xl font-semibold sm:text-6xl">
@@ -126,7 +126,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               style={delay(index * 100)}
               className="flex h-full flex-col rounded-3xl border border-line bg-white p-8"
             >
-              <span className="font-display text-6xl leading-none text-gold">“</span>
+              <span className="font-display text-6xl leading-none text-burgundy/25">“</span>
               <blockquote className="mt-2 flex-1 text-base leading-relaxed text-foreground/80">{item.quote}</blockquote>
               <figcaption className="mt-6 text-sm">
                 <span className="font-semibold text-burgundy">{item.name}</span>
@@ -170,7 +170,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <div data-reveal="up" style={delay(400)}>
             <Link
               href={localePath(lang, "/tours")}
-              className="mt-9 inline-block rounded-full bg-white px-9 py-4 font-semibold text-burgundy transition hover:-translate-y-0.5 hover:bg-gold hover:text-burgundy-deep"
+              className="btn-signal mt-9 inline-block rounded-full px-9 py-4 font-semibold"
             >
               {dict.cta.button}
             </Link>
