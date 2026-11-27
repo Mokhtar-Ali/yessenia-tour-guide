@@ -40,7 +40,7 @@ export function Dashboard() {
     <div className="min-h-screen bg-white text-foreground">
       <header className="bg-burgundy-deep text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-          <p className="text-xl font-semibold">Yessenia</p>
+          <p className="text-xl font-semibold">Say Yes Medellín</p>
           <p className="rounded-full border border-white/30 px-3 py-1 text-xs text-white/80">Sample data</p>
         </div>
       </header>

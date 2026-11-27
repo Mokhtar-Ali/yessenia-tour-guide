@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Yessenia",
+  title: "Dashboard | Say Yes Medellín",
   robots: { index: false, follow: false },
 };
 
