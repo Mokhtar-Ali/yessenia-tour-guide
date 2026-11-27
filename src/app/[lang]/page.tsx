@@ -23,7 +23,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <Hero locale={lang} hero={dict.hero} />
 
-      <MemoriesBoard title={dict.memories.title} text={dict.memories.text} alt={dict.memories.alt} />
+      <MemoriesBoard title={dict.memories.title} text={dict.memories.text} alt={dict.memories.alt} all={dict.memories.all} />
 
       <section className="bg-burgundy-deep py-20 text-white sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">

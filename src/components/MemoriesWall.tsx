@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Props = { title: string; text: string; alt: string; files: string[]; boardIdx: number[] };
+type Props = { title: string; text: string; alt: string; all: string; files: string[]; boardIdx: number[] };
 
 
 const COLS = 10;
@@ -18,7 +18,7 @@ function scatterSlots() {
   const slots: { left: number; top: number; width: number; tilt: number; depth: number }[] = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
-      if ((c === 4 || c === 5) && (r === 1 || r === 2)) continue;
+      if (c >= 3 && c <= 6 && (r === 1 || r === 2)) continue;
       const n = r * COLS + c;
       const big = rnd(n + 3) > 0.72;
       const width = big ? 14.5 : 10.5 + rnd(n + 9) * 2.5;
@@ -64,7 +64,8 @@ function ScatterTile({
   );
 }
 
-export function MemoriesWall({ title, text, alt, files, boardIdx }: Props) {
+export function MemoriesWall({ title, text, alt, all, files, boardIdx }: Props) {
+  const featured = Math.max(0, files.indexOf("m07.webp"));
   const [open, setOpen] = useState<number | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: boardRef, offset: ["start end", "end start"] });
@@ -137,9 +138,22 @@ export function MemoriesWall({ title, text, alt, files, boardIdx }: Props) {
       </ul>
 
       <div ref={boardRef} className="relative mx-auto hidden h-[760px] max-w-[1500px] lg:block">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 w-[30%] -translate-x-1/2 -translate-y-1/2 text-center">
-          <h2 className="font-display text-6xl font-light leading-none text-burgundy xl:text-7xl">{title}</h2>
-          <p className="mx-auto mt-5 max-w-xs text-base text-foreground/70">{text}</p>
+        <div className="absolute left-1/2 top-1/2 z-20 flex w-[34%] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/images/memories/full/${files[featured]}`}
+            alt={alt}
+            className="aspect-[4/5] w-[44%] -rotate-3 rounded-lg bg-white object-cover p-2 shadow-2xl"
+          />
+          <h2 className="font-display -mt-14 text-6xl font-light leading-none text-burgundy [text-shadow:0_2px_24px_rgba(248,238,240,0.95)] xl:text-7xl">{title}</h2>
+          <p className="mt-4 max-w-xs text-base text-foreground/70">{text}</p>
+          <button
+            type="button"
+            onClick={() => setOpen(featured)}
+            className="mt-5 rounded-full border border-burgundy px-6 py-2.5 text-sm font-semibold text-burgundy transition hover:bg-burgundy hover:text-white"
+          >
+            {all}
+          </button>
         </div>
         {SLOTS.map((slot, n) => {
           const fileIdx = boardIdx[n % boardIdx.length];
