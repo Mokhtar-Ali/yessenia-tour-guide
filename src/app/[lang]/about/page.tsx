@@ -19,7 +19,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
 
-  const strip = ["m05", "m21", "m37", "m52"];
+  const strip = ["m05", "m21", "m37", "m52", "m09", "m14", "m26", "m31", "m44", "m58", "m64", "m70"];
 
   return (
     <>
@@ -72,21 +72,19 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
       </section>
 
-      <section className="bg-white py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 sm:px-8 md:grid-cols-4 md:gap-6">
-          {strip.map((id, index) => (
+      <section className="overflow-hidden bg-white py-20" aria-label="Guests on tour with Yessenia">
+        <div className="about-marquee flex w-max gap-5 will-change-transform">
+          {[...strip, ...strip].map((id, index) => (
             <div
-              key={id}
-              suppressHydrationWarning
-              data-reveal="up"
-              style={delay(index * 100)}
-              className={`relative aspect-[4/5] overflow-hidden rounded-3xl bg-blush ${index % 2 ? "md:translate-y-8" : ""}`}
+              key={`${id}-${index}`}
+              aria-hidden={index >= strip.length ? "true" : undefined}
+              className={`relative h-[22rem] w-[17.6rem] shrink-0 overflow-hidden rounded-3xl bg-blush ${index % 2 ? "translate-y-6" : ""}`}
             >
               <Image
-                src={`/images/memories/full/${id}.webp`}
-                alt="Guests on a tour with Yessenia"
+                src={`/images/memories/${id}.webp`}
+                alt={index < strip.length ? "Guests on a tour with Yessenia" : ""}
                 fill
-                sizes="(min-width: 768px) 25vw, 50vw"
+                sizes="282px"
                 className="object-cover"
               />
             </div>

@@ -164,3 +164,13 @@ body {
   .memory-tile { animation: none !important; }
   .memory-zoom { animation: none; }
 }
+
+/* About page photo strip: slides right to left without stopping. The list is rendered twice, so -50% loops seamlessly. */
+@keyframes about-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.625rem)); }
+}
+.about-marquee { animation: about-slide 70s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .about-marquee { animation: none; }
+}
