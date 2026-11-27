@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Item = { code: string; label: string; poster: string };
+type Item = { code: string; label: string; poster: string; slide?: number };
 
 /** Three equal frames. The Instagram player only loads after a tap, so the page stays light. */
 export function TalkingVideos({ items, play, open }: { items: Item[]; play: string; open: string }) {
@@ -14,7 +14,7 @@ export function TalkingVideos({ items, play, open }: { items: Item[]; play: stri
           <div className="relative aspect-[9/14] overflow-hidden rounded-3xl border border-white/15 bg-burgundy">
             {active === item.code ? (
               <iframe
-                src={`https://www.instagram.com/p/${item.code}/embed`}
+                src={`https://www.instagram.com/p/${item.code}/embed/${item.slide ? `?img_index=${item.slide}` : ""}`}
                 title={item.label}
                 className="absolute inset-0 h-full w-full bg-white"
                 allow="autoplay; encrypted-media; fullscreen"
@@ -36,7 +36,7 @@ export function TalkingVideos({ items, play, open }: { items: Item[]; play: stri
             )}
           </div>
           <a
-            href={`https://www.instagram.com/p/${item.code}/`}
+            href={`https://www.instagram.com/p/${item.code}/${item.slide ? `?img_index=${item.slide}` : ""}`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-white/70 underline-offset-4 hover:underline"

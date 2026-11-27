@@ -1,11 +1,73 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type Props = { title: string; text: string; alt: string; files: string[]; boardIdx: number[] };
 
+
+const COLS = 10;
+const ROWS = 4;
+const rnd = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+/** Fixed, hand-feel positions: a loose 10 x 4 spread with the middle left open for the title. */
+function scatterSlots() {
+  const slots: { left: number; top: number; width: number; tilt: number; depth: number }[] = [];
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if ((c === 4 || c === 5) && (r === 1 || r === 2)) continue;
+      const n = r * COLS + c;
+      const big = rnd(n + 3) > 0.72;
+      const width = big ? 14.5 : 10.5 + rnd(n + 9) * 2.5;
+      slots.push({
+        left: ((c + 0.5) / COLS) * 100 - width / 2 + (rnd(n + 1) - 0.5) * 3,
+        top: ((r + 0.5) / ROWS) * 100 - 11 + (rnd(n + 5) - 0.5) * 8,
+        width,
+        tilt: (rnd(n + 7) - 0.5) * 16,
+        depth: big ? 1 : 0.4 + rnd(n + 11) * 0.5,
+      });
+    }
+  }
+  return slots;
+}
+const SLOTS = scatterSlots();
+
+function ScatterTile({
+  file, alt, slot, n, progress, onOpen,
+}: {
+  file: string; alt: string; slot: (typeof SLOTS)[number]; n: number; progress: MotionValue<number>; onOpen: () => void;
+}) {
+  const y = useTransform(progress, [0, 1], [slot.depth * 70, slot.depth * -70]);
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.8 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, delay: (n % 8) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+      style={{ y, rotate: slot.tilt, left: `${slot.left}%`, top: `${slot.top}%`, width: `${slot.width}%`, zIndex: slot.depth > 0.9 ? 10 : 5 }}
+      className="absolute hover:!z-40"
+    >
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={alt}
+        className="memory-tile block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-lg bg-white p-1.5 shadow-lg transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.3] hover:shadow-2xl focus-visible:scale-[1.3]"
+        style={{ animation: `memory-float ${5 + (n % 5)}s ease-in-out ${-(n % 7) * 0.9}s infinite`, ["--tilt" as string]: "0deg" }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/images/memories/${file}`} alt={alt} width={480} height={600} loading="lazy" decoding="async" className="h-full w-full rounded-[4px] object-cover" />
+      </button>
+    </motion.div>
+  );
+}
+
 export function MemoriesWall({ title, text, alt, files, boardIdx }: Props) {
   const [open, setOpen] = useState<number | null>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: boardRef, offset: ["start end", "end start"] });
   const step = useCallback(
     (d: number) => setOpen((o) => (o === null ? o : (o + d + files.length) % files.length)),
     [files.length],
@@ -28,12 +90,12 @@ export function MemoriesWall({ title, text, alt, files, boardIdx }: Props) {
 
   return (
     <section className="overflow-hidden bg-blush py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:hidden">
         <h2 className="max-w-2xl text-3xl font-light text-foreground sm:text-5xl">{title}</h2>
         <p className="mt-3 max-w-xl text-base text-foreground/70">{text}</p>
       </div>
 
-      <ul className="mx-auto mt-10 grid max-w-[1400px] grid-cols-4 gap-3 px-4 sm:grid-cols-6 sm:gap-4 lg:grid-cols-9">
+      <ul className="mx-auto mt-10 grid lg:hidden max-w-[1400px] grid-cols-4 gap-3 px-4 sm:grid-cols-6 sm:gap-4 lg:grid-cols-9">
         {boardIdx.map((fileIdx, n) => {
           const file = files[fileIdx];
           const dur = 5 + (n % 5);
@@ -73,6 +135,17 @@ export function MemoriesWall({ title, text, alt, files, boardIdx }: Props) {
           );
         })}
       </ul>
+
+      <div ref={boardRef} className="relative mx-auto hidden h-[760px] max-w-[1500px] lg:block">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 w-[30%] -translate-x-1/2 -translate-y-1/2 text-center">
+          <h2 className="font-display text-6xl font-light leading-none text-burgundy xl:text-7xl">{title}</h2>
+          <p className="mx-auto mt-5 max-w-xs text-base text-foreground/70">{text}</p>
+        </div>
+        {SLOTS.map((slot, n) => {
+          const fileIdx = boardIdx[n % boardIdx.length];
+          return <ScatterTile key={n} file={files[fileIdx]} alt={alt} slot={slot} n={n} progress={scrollYProgress} onOpen={() => setOpen(fileIdx)} />;
+        })}
+      </div>
 
       {open !== null && (
         <div
