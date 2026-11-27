@@ -25,23 +25,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <MemoriesBoard title={dict.memories.title} text={dict.memories.text} alt={dict.memories.alt} all={dict.memories.all} />
 
-      <section className="bg-burgundy-deep py-20 text-white sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="mb-10 max-w-2xl text-3xl font-light sm:text-4xl">{dict.talk.title}</h2>
-          <TalkingVideos
-            open={dict.talk.open}
-            items={["DSLTwBVEX1T", "DVw_S8ikU6O", "DIxRrrjsDYp"].map((code, i) => ({ code, slide: undefined, label: dict.talk.items[i] }))}
-          />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-4xl px-5 py-24 sm:px-8 sm:py-28">
-        <p data-reveal="up" className="text-2xl font-light leading-snug text-foreground sm:text-4xl">
-          {dict.statement}
-        </p>
-      </section>
-
-      <section className="bg-blush py-24">
+      <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -62,6 +46,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <div data-reveal="up" className="mt-10">
             <ToursCarousel tours={tours} locale={lang} labels={{ ...dict.toursPage, ...dict.tour }} />
           </div>
+        </div>
+      </section>
+
+      <section className="bg-burgundy-deep py-20 text-white sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <h2 className="mb-10 max-w-2xl text-3xl font-light sm:text-4xl">{dict.talk.title}</h2>
+          <TalkingVideos
+            open={dict.talk.open}
+            items={["DSLTwBVEX1T", "DVw_S8ikU6O", "DIxRrrjsDYp"].map((code, i) => ({ code, slide: undefined, label: dict.talk.items[i] }))}
+          />
         </div>
       </section>
 

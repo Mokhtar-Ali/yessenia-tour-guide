@@ -99,7 +99,7 @@ export function Header({ locale, nav, brand }: HeaderProps) {
 
         <div className="flex items-center gap-3">
           <div
-            className={`flex items-center gap-1 rounded-full border p-1 transition ${light ? "border-white/40" : "border-line"}`}
+            className={`flex items-center gap-3 rounded-full border px-2 py-1.5 transition ${light ? "border-white/40" : "border-line"}`}
             role="group"
             aria-label="Language"
           >

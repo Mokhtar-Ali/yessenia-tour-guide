@@ -19,7 +19,6 @@
     "cardLabel": "Tours desde",
     "cardNote": "Reserva con un depósito del 20%. El resto se paga cuando nos veamos."
   },
-  "statement": "Medellín es una ciudad de color, cambio y gente cálida. Yessenia y su equipo te la muestran toda, con historias locales que no encontrarás en una guía.",
   "featured": {
     "eyebrow": "Experiencias destacadas",
     "title": "Elige tu Medellín",
@@ -187,7 +186,7 @@
     "all": "Ver todas las fotos"
   },
   "talk": {
-    "title": "Escúchalo de Yessenia y sus viajeros",
+    "title": "Escúchalo de Yessenia",
     "play": "Toca para reproducir",
     "open": "Abrir en Instagram",
     "items": [
