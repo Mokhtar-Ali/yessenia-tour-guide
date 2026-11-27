@@ -48,7 +48,7 @@ function ScatterTile({
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, delay: (n % 8) * 0.05, ease: [0.22, 1, 0.36, 1] }}
       style={{ y, rotate: slot.tilt, left: `${slot.left}%`, top: `${slot.top}%`, width: `${slot.width}%`, zIndex: slot.depth > 0.9 ? 10 : 5 }}
-      className="absolute hover:!z-40"
+      className="absolute hover:!z-[25]"
     >
       <button
         type="button"
@@ -138,19 +138,13 @@ export function MemoriesWall({ title, text, alt, all, files, boardIdx }: Props) 
       </ul>
 
       <div ref={boardRef} className="relative mx-auto hidden h-[760px] max-w-[1500px] lg:block">
-        <div className="absolute left-1/2 top-1/2 z-20 flex w-[34%] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`/images/memories/full/${files[featured]}`}
-            alt={alt}
-            className="aspect-[4/5] w-[44%] -rotate-3 rounded-lg bg-white object-cover p-2 shadow-2xl"
-          />
-          <h2 className="font-display -mt-14 text-6xl font-light leading-none text-burgundy [text-shadow:0_2px_24px_rgba(248,238,240,0.95)] xl:text-7xl">{title}</h2>
+        <div className="absolute left-1/2 top-1/2 z-[30] flex w-[min(30%,420px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-[2rem] bg-blush px-8 py-10 text-center shadow-2xl ring-1 ring-burgundy/10">
+          <h2 className="font-display text-5xl font-light leading-none text-burgundy xl:text-6xl">{title}</h2>
           <p className="mt-4 max-w-xs text-base text-foreground/70">{text}</p>
           <button
             type="button"
             onClick={() => setOpen(featured)}
-            className="mt-5 rounded-full border border-burgundy px-6 py-2.5 text-sm font-semibold text-burgundy transition hover:bg-burgundy hover:text-white"
+            className="mt-6 rounded-full border border-burgundy px-6 py-2.5 text-sm font-semibold text-burgundy transition hover:bg-burgundy hover:text-white"
           >
             {all}
           </button>
