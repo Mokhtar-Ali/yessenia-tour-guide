@@ -15,7 +15,9 @@
     "title": "Conoce la Medellín real con alguien que la ama",
     "subtitle": "Historias locales, rincones escondidos y días inolvidables, guiados por Yessenia y su equipo.",
     "cta": "Ver tours",
-    "cta2": "Hablar con Yessenia"
+    "cta2": "Hablar con Yessenia",
+    "cardLabel": "Tours desde",
+    "cardNote": "Reserva con un depósito del 20%. El resto se paga cuando nos veamos."
   },
   "marquee": ["Comuna 13", "Guatapé", "Fincas de café", "Grafiti", "Comida callejera", "Metrocable", "Parque Arví", "Botero"],
   "statement": "Medellín es una ciudad de color, cambio y gente cálida. Yessenia y su equipo te la muestran toda, con historias locales que no encontrarás en una guía.",

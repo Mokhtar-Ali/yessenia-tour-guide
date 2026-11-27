@@ -15,7 +15,9 @@
     "title": "See the real Medellín with someone who loves it",
     "subtitle": "Local stories, hidden corners and unforgettable days, guided by Yessenia and her team.",
     "cta": "Explore tours",
-    "cta2": "Talk to Yessenia"
+    "cta2": "Talk to Yessenia",
+    "cardLabel": "Tours from",
+    "cardNote": "Reserve with a 20% deposit. Pay the rest when we meet."
   },
   "marquee": ["Comuna 13", "Guatapé", "Coffee farms", "Graffiti", "Street food", "Metrocable", "Parque Arví", "Botero"],
   "statement": "Medellín is a city of color, change and warm people. Yessenia and her team show you all of it, with local stories you will not find in a guidebook.",
