@@ -23,13 +23,13 @@ export default async function ToursPage({ params }: PageProps<"/[lang]/tours">) 
     <>
       <section className="bg-burgundy-deep pb-20 pt-40 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
+          <p suppressHydrationWarning data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
             {dict.toursPage.eyebrow}
           </p>
           <h1 className="mt-3 max-w-3xl text-5xl font-light sm:text-7xl">
             <Words text={dict.toursPage.title} />
           </h1>
-          <p data-reveal="up" style={delay(250)} className="mt-6 max-w-xl text-lg text-white/75">
+          <p suppressHydrationWarning data-reveal="up" style={delay(250)} className="mt-6 max-w-xl text-lg text-white/75">
             {dict.toursPage.subtitle}
           </p>
         </div>

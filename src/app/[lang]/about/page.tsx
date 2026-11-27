@@ -20,7 +20,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
   return (
     <section className="mx-auto grid max-w-7xl gap-14 px-5 pb-24 pt-40 sm:px-8 lg:grid-cols-2">
-      <div data-reveal="img" className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-burgundy-deep">
+      <div suppressHydrationWarning data-reveal="img" className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-burgundy-deep">
         <Image
           src={media("about me.jpeg")}
           alt="Yessenia"
@@ -31,7 +31,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         />
       </div>
       <div className="self-center">
-        <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
+        <p suppressHydrationWarning data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
           {dict.about.eyebrow}
         </p>
         <h1 className="mt-3 text-5xl font-light sm:text-7xl">
@@ -39,7 +39,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </h1>
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/80">
           {dict.about.paragraphs.map((paragraph, index) => (
-            <p key={index} data-reveal="up" style={delay(index * 100)}>
+            <p key={index} suppressHydrationWarning data-reveal="up" style={delay(index * 100)}>
               {paragraph}
             </p>
           ))}

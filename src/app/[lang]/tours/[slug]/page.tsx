@@ -37,13 +37,13 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
           <Link href={localePath(lang, "/tours")} className="text-sm text-white/70 transition hover:text-white">
             ← {dict.tour.back}
           </Link>
-          <p data-reveal="up" className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
+          <p suppressHydrationWarning data-reveal="up" className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
             {tour.category[lang]}
           </p>
           <h1 className="mt-3 max-w-4xl text-5xl font-light leading-[1.05] sm:text-7xl">
             <Words text={tour.name[lang]} />
           </h1>
-          <p data-reveal="up" style={delay(250)} className="mt-6 max-w-2xl text-lg text-white/75">
+          <p suppressHydrationWarning data-reveal="up" style={delay(250)} className="mt-6 max-w-2xl text-lg text-white/75">
             {tour.summary[lang]}
           </p>
         </div>
@@ -51,7 +51,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_380px]">
         <div className="space-y-12">
-          <p data-reveal="up" className="text-lg leading-relaxed text-foreground/80">
+          <p suppressHydrationWarning data-reveal="up" className="text-lg leading-relaxed text-foreground/80">
             {tour.description[lang]}
           </p>
 
@@ -59,7 +59,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
             <h2 className="text-3xl font-semibold text-foreground">
               <Words text={dict.tour.highlights} />
             </h2>
-            <ul data-reveal="up" style={delay(200)} className="mt-5 grid gap-3 sm:grid-cols-2">
+            <ul suppressHydrationWarning data-reveal="up" style={delay(200)} className="mt-5 grid gap-3 sm:grid-cols-2">
               {tour.highlights[lang].map((item) => (
                 <li key={item} className="flex items-start gap-3 rounded-2xl bg-blush px-5 py-4 text-sm font-medium text-burgundy-deep">
                   <span className="text-burgundy">–</span>
@@ -73,7 +73,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
             <h2 className="text-3xl font-semibold text-foreground">
               <Words text={dict.tour.included} />
             </h2>
-            <ul data-reveal="up" style={delay(200)} className="mt-5 space-y-3">
+            <ul suppressHydrationWarning data-reveal="up" style={delay(200)} className="mt-5 space-y-3">
               {tour.included[lang].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-foreground/80">
                   <span className="mt-0.5 text-burgundy">✓</span>
@@ -85,7 +85,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div data-reveal="up" style={delay(150)}>
+          <div suppressHydrationWarning data-reveal="up" style={delay(150)}>
             <div className="rounded-3xl border border-line bg-white p-7 shadow-[0_24px_60px_-30px_rgba(109,18,48,0.4)]">
               <p className="text-xs uppercase tracking-widest text-muted">{dict.toursPage.from}</p>
               <p className="text-4xl font-bold text-burgundy">

@@ -15,7 +15,7 @@ type WordsProps = {
 export function Words({ text, emphasis }: WordsProps) {
   const words = text.split(" ").filter(Boolean);
   return (
-    <span data-reveal="words">
+    <span suppressHydrationWarning data-reveal="words">
       {words.map((word, index) => (
         <Fragment key={`${word}-${index}`}>
           <span className="word-mask">

@@ -20,7 +20,7 @@ export default async function SuccessPage({ params }: PageProps<"/[lang]/checkou
   return (
     <section className="mx-auto max-w-2xl px-5 pb-32 pt-44 text-center">
       <div
-        data-reveal="up"
+        suppressHydrationWarning data-reveal="up"
         className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-burgundy text-4xl text-white"
       >
         ✓
@@ -28,10 +28,10 @@ export default async function SuccessPage({ params }: PageProps<"/[lang]/checkou
       <h1 className="mt-8 text-5xl font-light sm:text-6xl">
         <Words text={dict.success.title} />
       </h1>
-      <p data-reveal="up" style={delay(250)} className="mt-6 text-lg leading-relaxed text-foreground/75">
+      <p suppressHydrationWarning data-reveal="up" style={delay(250)} className="mt-6 text-lg leading-relaxed text-foreground/75">
         {dict.success.text}
       </p>
-      <div data-reveal="up" style={delay(400)}>
+      <div suppressHydrationWarning data-reveal="up" style={delay(400)}>
         <Link
           href={localePath(lang)}
           className="mt-10 inline-block rounded-full bg-burgundy px-8 py-4 font-semibold text-white transition hover:bg-burgundy-deep"

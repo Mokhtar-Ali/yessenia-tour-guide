@@ -23,8 +23,8 @@ function scatterSlots() {
       if ((c === 4 || c === 5) && (r === 1 || r === 2)) continue;
       const n = r * COLS + c;
       slots.push({
-        left: (c + 0.5) * (100 / COLS) - width / 2,
-        top: (r + 0.5) * (100 / ROWS) - heightPct / 2,
+        left: Math.round(((c + 0.5) * (100 / COLS) - width / 2) * 100) / 100,
+        top: Math.round(((r + 0.5) * (100 / ROWS) - heightPct / 2) * 100) / 100,
         width,
         tilt: (rnd(n + 7) - 0.5) * 9,
         depth: 0.3 + rnd(n + 11) * 0.7,
@@ -105,7 +105,7 @@ export function MemoriesWall({ title, text, alt, all, files, boardIdx }: Props) 
           return (
             <li
               key={file}
-              data-reveal="up"
+              suppressHydrationWarning data-reveal="up"
               style={{ transitionDelay: `${(n % 9) * 60}ms` }}
               className={n % 4 === 1 ? "sm:translate-y-6" : n % 4 === 3 ? "sm:-translate-y-3" : ""}
             >

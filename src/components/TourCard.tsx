@@ -24,7 +24,7 @@ export function TourCard({ tour, locale, labels, index = 0 }: TourCardProps) {
       className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_-24px_rgba(109,18,48,0.45)]"
     >
       <div
-        data-reveal="img"
+        suppressHydrationWarning data-reveal="img"
         style={delay((index % 3) * 120)}
         className="relative aspect-[5/4] overflow-hidden bg-blush"
       >

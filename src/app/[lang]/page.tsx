@@ -35,7 +35,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               </h2>
               <p className="mt-3 text-base text-muted">{dict.featured.subtitle}</p>
             </div>
-            <div data-reveal="up" style={delay(250)} className="flex flex-wrap gap-3">
+            <div suppressHydrationWarning data-reveal="up" style={delay(250)} className="flex flex-wrap gap-3">
               <Link
                 href={localePath(lang, "/tours")}
                 className="rounded-full border border-burgundy px-6 py-3 text-sm font-semibold text-burgundy transition hover:bg-burgundy hover:text-white"
@@ -48,7 +48,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
 
-          <div data-reveal="up" className="mt-10">
+          <div suppressHydrationWarning data-reveal="up" className="mt-10">
             <ToursCarousel tours={tours} locale={lang} labels={{ ...dict.toursPage, ...dict.tour }} />
           </div>
         </div>
@@ -65,7 +65,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div data-reveal="img" className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl">
+        <div suppressHydrationWarning data-reveal="img" className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl">
           <Image src={media("about me.jpeg")} alt="Yessenia" fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
         </div>
         <div>
@@ -74,7 +74,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </h2>
           <ul className="mt-8 divide-y divide-line border-y border-line">
             {dict.why.lines.map((line, index) => (
-              <li key={line} data-reveal="up" style={delay(index * 80)} className="py-5 text-lg text-foreground/90">
+              <li key={line} suppressHydrationWarning data-reveal="up" style={delay(index * 80)} className="py-5 text-lg text-foreground/90">
                 {line}
               </li>
             ))}
@@ -89,7 +89,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </h2>
           <div className="mt-12">
             <div
-              data-reveal="img"
+              suppressHydrationWarning data-reveal="img"
               className="aspect-video overflow-hidden rounded-3xl border border-white/15"
             >
               <YouTubeFacade videoId="UIu95uh2Z7E" start={9} title="Yessenia tour video" playLabel={dict.video.play} />
@@ -103,7 +103,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <h2 className="text-3xl font-light text-foreground sm:text-4xl">
             <Words text={dict.instagram.title} />
           </h2>
-          <div data-reveal="up" style={delay(200)} className="mt-10">
+          <div suppressHydrationWarning data-reveal="up" style={delay(200)} className="mt-10">
             <InstagramGrid cta={dict.instagram.cta} />
           </div>
         </section>
@@ -117,7 +117,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </h2>
           <div className="mt-14 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
             {dict.testimonials.items.slice(0, 1).map((item) => (
-              <figure key={item.name} data-reveal="up" className="flex flex-col justify-center">
+              <figure key={item.name} suppressHydrationWarning data-reveal="up" className="flex flex-col justify-center">
                 <span className="text-8xl leading-none text-burgundy/25">“</span>
                 <blockquote className="-mt-4 text-3xl font-light leading-snug text-foreground sm:text-4xl">
                   {item.quote}
@@ -130,7 +130,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             ))}
             <div className="flex flex-col gap-8 border-l border-line pl-8">
               {dict.testimonials.items.slice(1).map((item, index) => (
-                <figure key={item.name} data-reveal="up" style={delay((index + 1) * 120)}>
+                <figure key={item.name} suppressHydrationWarning data-reveal="up" style={delay((index + 1) * 120)}>
                   <blockquote className="text-sm leading-relaxed text-foreground/80">{item.quote}</blockquote>
                   <figcaption className="mt-3 text-xs">
                     <span className="font-semibold text-burgundy">{item.name}</span>
@@ -149,7 +149,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <h2 className="mt-3 max-w-2xl text-3xl font-light text-foreground sm:text-5xl">
             <Words text={dict.faq.title} />
           </h2>
-          <div data-reveal="up" style={delay(250)} className="mt-10">
+          <div suppressHydrationWarning data-reveal="up" style={delay(250)} className="mt-10">
             <FaqGrid items={dict.faq.items} />
           </div>
         </div>
@@ -160,10 +160,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <h2 className="text-3xl font-light sm:text-4xl">
             <Words text={dict.cta.title} />
           </h2>
-          <p data-reveal="up" style={delay(250)} className="mt-5 text-lg text-white/80">
+          <p suppressHydrationWarning data-reveal="up" style={delay(250)} className="mt-5 text-lg text-white/80">
             {dict.cta.text}
           </p>
-          <div data-reveal="up" style={delay(400)}>
+          <div suppressHydrationWarning data-reveal="up" style={delay(400)}>
             <Link
               href={localePath(lang, "/tours")}
               className="btn-signal mt-9 inline-block rounded-full px-9 py-4 font-semibold"

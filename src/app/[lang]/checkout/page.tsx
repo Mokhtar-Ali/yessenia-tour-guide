@@ -27,7 +27,7 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/checko
 
   return (
     <section className="mx-auto max-w-7xl px-5 pb-24 pt-40 sm:px-8">
-      <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
+      <p suppressHydrationWarning data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
         {dict.checkout.eyebrow}
       </p>
       <h1 className="mb-12 mt-3 text-5xl font-light sm:text-6xl">

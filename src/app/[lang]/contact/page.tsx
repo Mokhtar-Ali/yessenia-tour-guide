@@ -20,17 +20,17 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   return (
     <section className="mx-auto grid max-w-7xl gap-14 px-5 pb-24 pt-40 sm:px-8 lg:grid-cols-2">
       <div>
-        <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
+        <p suppressHydrationWarning data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
           {dict.contact.eyebrow}
         </p>
         <h1 className="mt-3 text-5xl font-light sm:text-7xl">
           <Words text={dict.contact.title} />
         </h1>
-        <p data-reveal="up" style={delay(250)} className="mt-6 max-w-md text-lg text-foreground/75">
+        <p suppressHydrationWarning data-reveal="up" style={delay(250)} className="mt-6 max-w-md text-lg text-foreground/75">
           {dict.contact.text}
         </p>
       </div>
-      <div data-reveal="up" style={delay(300)}>
+      <div suppressHydrationWarning data-reveal="up" style={delay(300)}>
         <ContactForm labels={dict.contact} errorLabel={dict.checkout.error} />
       </div>
     </section>
