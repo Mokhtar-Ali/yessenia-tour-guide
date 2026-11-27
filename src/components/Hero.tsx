@@ -35,7 +35,14 @@ export function Hero({ locale, hero }: HeroProps) {
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
+      <p
+        aria-hidden="true"
+        className="font-display pointer-events-none absolute -bottom-[0.12em] left-[-0.04em] -z-[5] select-none whitespace-nowrap text-[26vw] font-semibold leading-none text-white/[0.045]"
+      >
+        Say Yes
+      </p>
+
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-1">
         <div className="relative z-20">
         <p
           data-reveal="up"
@@ -44,7 +51,7 @@ export function Hero({ locale, hero }: HeroProps) {
           {hero.eyebrow}
         </p>
 
-        <h1 className="font-display max-w-5xl text-[clamp(2.75rem,5.6vw,6rem)] font-light leading-[1.04] text-white">
+        <h1 className="font-display max-w-5xl lg:max-w-[46%] text-[clamp(2.75rem,5.6vw,6rem)] font-light leading-[1.04] text-white">
           <Words text={hero.title} emphasis="Medellín" />
         </h1>
 
@@ -68,21 +75,19 @@ export function Hero({ locale, hero }: HeroProps) {
         </div>
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-sm lg:-ml-24 lg:max-w-none">
-          <div
-            data-reveal="img"
-            style={delay(300)}
-            className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl border border-white/25"
-          >
-            <Image
-              src={media("about me.jpeg")}
-              alt="Yessenia"
-              fill
-              priority
-              sizes="(min-width: 1024px) 40vw, 90vw"
-              className="object-cover"
-            />
-          </div>
+        <div
+          data-reveal="img"
+          style={delay(300)}
+          className="relative z-10 mx-auto aspect-[4/5] w-full max-w-sm lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:aspect-auto lg:w-[56%] lg:max-w-none"
+        >
+          <Image
+            src={media("about me.jpeg")}
+            alt="Yessenia"
+            fill
+            priority
+            sizes="(min-width: 1024px) 54vw, 90vw"
+            className="object-cover object-top [mask-image:linear-gradient(to_top,transparent_0,black_14%),linear-gradient(to_right,transparent_0,black_38%)] [mask-composite:intersect] [-webkit-mask-composite:source-in] lg:object-[60%_8%]"
+          />
         </div>
       </div>
     </section>
