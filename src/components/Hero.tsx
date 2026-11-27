@@ -44,7 +44,7 @@ export function Hero({ locale, hero }: HeroProps) {
           {hero.eyebrow}
         </p>
 
-        <h1 className="font-display max-w-4xl text-5xl font-semibold leading-[1.02] text-white sm:text-7xl lg:text-7xl xl:text-8xl">
+        <h1 className="font-display max-w-4xl text-5xl font-light leading-[1.02] text-white sm:text-7xl lg:text-7xl xl:text-8xl">
           <Words text={hero.title} />
         </h1>
 

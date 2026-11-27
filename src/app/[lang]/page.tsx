@@ -47,7 +47,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
                 {dict.featured.eyebrow}
               </p>
-              <h2 className="font-display mt-3 text-5xl font-semibold text-foreground sm:text-6xl">
+              <h2 className="font-display mt-3 text-3xl font-light text-foreground sm:text-4xl">
                 <Words text={dict.featured.title} />
               </h2>
             </div>
@@ -71,7 +71,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
           {dict.why.eyebrow}
         </p>
-        <h2 className="font-display mt-3 max-w-3xl text-5xl font-semibold text-foreground sm:text-6xl">
+        <h2 className="font-display mt-3 max-w-3xl text-3xl font-light text-foreground sm:text-4xl">
           <Words text={dict.why.title} />
         </h2>
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -89,7 +89,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
             {dict.video.eyebrow}
           </p>
-          <h2 className="font-display mt-3 text-5xl font-semibold sm:text-6xl">
+          <h2 className="font-display mt-3 text-3xl font-light sm:text-4xl">
             <Words text={dict.video.title} />
           </h2>
           <div className="mt-12">
@@ -115,7 +115,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
           {dict.testimonials.eyebrow}
         </p>
-        <h2 className="font-display mt-3 text-5xl font-semibold text-foreground sm:text-6xl">
+        <h2 className="font-display mt-3 text-3xl font-light text-foreground sm:text-4xl">
           <Words text={dict.testimonials.title} />
         </h2>
         <div className="mt-14 grid gap-8 md:grid-cols-3">
@@ -142,7 +142,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
             {dict.faq.eyebrow}
           </p>
-          <h2 className="font-display mt-3 text-5xl font-semibold text-foreground">
+          <h2 className="font-display mt-3 text-3xl font-light text-foreground sm:text-4xl">
             <Words text={dict.faq.title} />
           </h2>
           <div data-reveal="up" style={delay(250)} className="mt-10 divide-y divide-line border-y border-line">
@@ -161,7 +161,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <section className="bg-burgundy py-24 text-center text-white">
         <div className="mx-auto max-w-3xl px-5">
-          <h2 className="font-display text-5xl font-semibold sm:text-6xl">
+          <h2 className="font-display text-3xl font-light sm:text-4xl">
             <Words text={dict.cta.title} />
           </h2>
           <p data-reveal="up" style={delay(250)} className="mt-5 text-lg text-white/80">

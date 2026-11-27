@@ -40,7 +40,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
           <p data-reveal="up" className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
             {tour.category[lang]}
           </p>
-          <h1 className="font-display mt-3 max-w-4xl text-5xl font-semibold leading-[1.05] sm:text-7xl">
+          <h1 className="font-display mt-3 max-w-4xl text-5xl font-light leading-[1.05] sm:text-7xl">
             <Words text={tour.name[lang]} />
           </h1>
           <p data-reveal="up" style={delay(250)} className="mt-6 max-w-2xl text-lg text-white/75">

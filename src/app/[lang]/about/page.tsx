@@ -34,7 +34,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
           {dict.about.eyebrow}
         </p>
-        <h1 className="font-display mt-3 text-5xl font-semibold sm:text-7xl">
+        <h1 className="font-display mt-3 text-5xl font-light sm:text-7xl">
           <Words text={dict.about.title} />
         </h1>
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/80">

@@ -30,7 +30,7 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/checko
       <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
         {dict.checkout.eyebrow}
       </p>
-      <h1 className="font-display mb-12 mt-3 text-5xl font-semibold sm:text-6xl">
+      <h1 className="font-display mb-12 mt-3 text-5xl font-light sm:text-6xl">
         <Words text={dict.checkout.title} />
       </h1>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-blush" />}>

@@ -25,7 +25,7 @@ export default async function SuccessPage({ params }: PageProps<"/[lang]/checkou
       >
         ✓
       </div>
-      <h1 className="font-display mt-8 text-5xl font-semibold sm:text-6xl">
+      <h1 className="font-display mt-8 text-5xl font-light sm:text-6xl">
         <Words text={dict.success.title} />
       </h1>
       <p data-reveal="up" style={delay(250)} className="mt-6 text-lg leading-relaxed text-foreground/75">
