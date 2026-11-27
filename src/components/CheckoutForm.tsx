@@ -161,7 +161,7 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
               value={signature}
               onChange={(event) => setSignature(event.target.value)}
               autoComplete="off"
-              className={`${field} font-display text-2xl italic`}
+              className={`${field} text-2xl italic`}
             />
           </label>
         </fieldset>
@@ -169,7 +169,7 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
 
       <aside className="lg:sticky lg:top-28 lg:self-start">
         <div className="rounded-3xl border border-line bg-blush p-7">
-          <p className="font-display text-3xl font-semibold text-burgundy-deep">{labels.summary}</p>
+          <p className="text-3xl font-semibold text-burgundy-deep">{labels.summary}</p>
           {tour && price ? (
             <dl className="mt-6 space-y-3 text-sm">
               <div className="flex justify-between gap-4">

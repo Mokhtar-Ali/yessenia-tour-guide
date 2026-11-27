@@ -31,7 +31,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <h2 className="font-display text-3xl font-light text-foreground sm:text-4xl">
+              <h2 className="text-3xl font-light text-foreground sm:text-4xl">
                 <Words text={dict.featured.title} />
               </h2>
             </div>
@@ -71,7 +71,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <section className="bg-burgundy-deep py-24 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="font-display text-3xl font-light sm:text-4xl">
+          <h2 className="text-3xl font-light sm:text-4xl">
             <Words text={dict.video.title} />
           </h2>
           <div className="mt-12">
@@ -99,14 +99,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* Hidden until real guest messages replace the placeholders in the dictionaries (set testimonials.ready to true). */}
       {dict.testimonials.ready && (
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-          <h2 className="font-display text-3xl font-light text-foreground sm:text-4xl">
+          <h2 className="text-3xl font-light text-foreground sm:text-4xl">
             <Words text={dict.testimonials.title} />
           </h2>
           <div className="mt-14 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
             {dict.testimonials.items.slice(0, 1).map((item) => (
               <figure key={item.name} data-reveal="up" className="flex flex-col justify-center">
-                <span className="font-display text-8xl leading-none text-burgundy/25">“</span>
-                <blockquote className="font-display -mt-4 text-3xl font-light leading-snug text-foreground sm:text-4xl">
+                <span className="text-8xl leading-none text-burgundy/25">“</span>
+                <blockquote className="-mt-4 text-3xl font-light leading-snug text-foreground sm:text-4xl">
                   {item.quote}
                 </blockquote>
                 <figcaption className="mt-8 text-sm">
@@ -132,7 +132,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <section className="bg-blush py-24">
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
-          <h2 className="font-display text-3xl font-light text-foreground sm:text-4xl">
+          <h2 className="text-3xl font-light text-foreground sm:text-4xl">
             <Words text={dict.faq.title} />
           </h2>
           <div data-reveal="up" style={delay(250)} className="mt-10 divide-y divide-line border-y border-line">
@@ -151,7 +151,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <section className="bg-burgundy py-24 text-center text-white">
         <div className="mx-auto max-w-3xl px-5">
-          <h2 className="font-display text-3xl font-light sm:text-4xl">
+          <h2 className="text-3xl font-light sm:text-4xl">
             <Words text={dict.cta.title} />
           </h2>
           <p data-reveal="up" style={delay(250)} className="mt-5 text-lg text-white/80">

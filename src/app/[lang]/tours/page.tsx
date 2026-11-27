@@ -25,7 +25,7 @@ export default async function ToursPage({ params }: PageProps<"/[lang]/tours">) 
           <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
             {dict.toursPage.eyebrow}
           </p>
-          <h1 className="font-display mt-3 max-w-3xl text-5xl font-light sm:text-7xl">
+          <h1 className="mt-3 max-w-3xl text-5xl font-light sm:text-7xl">
             <Words text={dict.toursPage.title} />
           </h1>
           <p data-reveal="up" style={delay(250)} className="mt-6 max-w-xl text-lg text-white/75">

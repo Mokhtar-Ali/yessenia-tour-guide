@@ -23,7 +23,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         <p data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.25em] text-burgundy">
           {dict.contact.eyebrow}
         </p>
-        <h1 className="font-display mt-3 text-5xl font-light sm:text-7xl">
+        <h1 className="mt-3 text-5xl font-light sm:text-7xl">
           <Words text={dict.contact.title} />
         </h1>
         <p data-reveal="up" style={delay(250)} className="mt-6 max-w-md text-lg text-foreground/75">
