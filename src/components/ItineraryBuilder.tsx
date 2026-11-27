@@ -232,7 +232,7 @@ export function ItineraryBuilder({
             </form>
           </div>
         )}
-        {status !== "sent" && (
+        {status !== "sent" && dates.length === 0 && (
           <div className="relative aspect-[16/10] overflow-hidden rounded-3xl">
             <Image src={media("about me.jpeg")} alt="Yessenia" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_25%]" />
             <div className="absolute inset-0 bg-gradient-to-t from-burgundy-deep/85 via-transparent to-transparent" />
