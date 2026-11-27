@@ -37,7 +37,7 @@ export function Hero({ locale, hero }: HeroProps) {
 
       <p
         aria-hidden="true"
-        className="font-display pointer-events-none absolute -bottom-[0.12em] left-[-0.04em] -z-[5] select-none whitespace-nowrap text-[26vw] font-semibold leading-none text-white/[0.045]"
+        className="font-display pointer-events-none absolute -bottom-[0.06em] left-[-0.02em] -z-[5] select-none whitespace-nowrap text-[20vw] font-semibold leading-none text-white/[0.045]"
       >
         Say Yes
       </p>
