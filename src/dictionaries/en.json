@@ -218,7 +218,9 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "made": "Created by Cleopatra Solutions"
+    "made": "Created by Cleopatra Solutions",
+    "explore": "Explore",
+    "top": "Back to top"
   },
   "whatsapp": {
     "label": "WhatsApp",

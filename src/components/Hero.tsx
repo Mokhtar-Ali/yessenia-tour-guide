@@ -13,9 +13,10 @@ import { Words } from "./words";
 type HeroProps = {
   locale: Locale;
   hero: Dictionary["hero"];
+  itineraryLabel: string;
 };
 
-export function Hero({ locale, hero }: HeroProps) {
+export function Hero({ locale, hero, itineraryLabel }: HeroProps) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -67,10 +68,10 @@ export function Hero({ locale, hero }: HeroProps) {
             {hero.cta}
           </Link>
           <Link
-            href={localePath(locale, "/contact")}
+            href={`${localePath(locale, "/tours")}#itinerary`}
             className="hidden rounded-full border border-white/40 px-8 py-4 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 lg:inline-block"
           >
-            {hero.cta2}
+            {itineraryLabel}
           </Link>
         </div>
         </div>

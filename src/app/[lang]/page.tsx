@@ -22,7 +22,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Hero locale={lang} hero={dict.hero} />
+      <Hero locale={lang} hero={dict.hero} itineraryLabel={dict.featured.makeItinerary} />
 
       <MemoriesBoard title={dict.memories.title} text={dict.memories.text} alt={dict.memories.alt} all={dict.memories.all} />
 
@@ -163,12 +163,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <p suppressHydrationWarning data-reveal="up" style={delay(250)} className="mt-5 text-lg text-white/80">
             {dict.cta.text}
           </p>
-          <div suppressHydrationWarning data-reveal="up" style={delay(400)}>
-            <Link
-              href={localePath(lang, "/tours")}
-              className="btn-signal mt-9 inline-block rounded-full px-9 py-4 font-semibold"
-            >
+          <div suppressHydrationWarning data-reveal="up" style={delay(400)} className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link href={localePath(lang, "/tours")} className="btn-signal inline-block rounded-full px-9 py-4 font-semibold">
               {dict.cta.button}
+            </Link>
+            <Link
+              href={`${localePath(lang, "/tours")}#itinerary`}
+              className="inline-block rounded-full border border-white/40 px-9 py-4 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10"
+            >
+              {dict.featured.makeItinerary}
             </Link>
           </div>
         </div>
