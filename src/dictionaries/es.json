@@ -111,7 +111,13 @@
     "noTour": "Primero elige un tour",
     "chooseTour": "Selecciona un tour",
     "error": "Algo salió mal. Inténtalo de nuevo.",
-    "required": "Por favor completa todos los campos obligatorios."
+    "required": "Por favor completa todos los campos obligatorios.",
+    "policyTitle": "Política de cancelación",
+    "policyText": "Texto provisional: aquí van los términos de cancelación y reembolso de Yessenia. El depósito del 20% reserva tu fecha.",
+    "agree": "He leído y acepto la política de cancelación y autorizo el depósito del 20%.",
+    "signature": "Escribe tu nombre completo para firmar",
+    "signatureMismatch": "Tu firma debe coincidir con el nombre completo de arriba.",
+    "agreeRequired": "Por favor acepta la política de cancelación y firma con tu nombre."
   },
   "success": {
     "title": "Reserva confirmada",

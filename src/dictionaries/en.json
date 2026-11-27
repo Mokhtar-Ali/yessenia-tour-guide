@@ -111,7 +111,13 @@
     "noTour": "Choose a tour first",
     "chooseTour": "Select a tour",
     "error": "Something went wrong. Please try again.",
-    "required": "Please fill in all required fields."
+    "required": "Please fill in all required fields.",
+    "policyTitle": "Cancellation policy",
+    "policyText": "Placeholder: Yessenia's cancellation and refund terms go here. The 20% deposit reserves your date.",
+    "agree": "I have read and accept the cancellation policy and I authorize the 20% deposit.",
+    "signature": "Type your full name to sign",
+    "signatureMismatch": "Your signature must match the full name above.",
+    "agreeRequired": "Please accept the cancellation policy and sign with your name."
   },
   "success": {
     "title": "You're booked",

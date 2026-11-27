@@ -29,7 +29,10 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
   const [guests, setGuests] = useState(2);
   // Empty on the server, tomorrow's date in the browser, so the static page never depends on the clock.
   const minDate = useSyncExternalStore(noopSubscribe, tomorrowIso, () => "");
-  const [status, setStatus] = useState<"idle" | "sending" | "error" | "invalid">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "error" | "invalid" | "agree" | "signature">("idle");
+  const [fullName, setFullName] = useState("");
+  const [accepted, setAccepted] = useState(false);
+  const [signature, setSignature] = useState("");
 
   const tour = tours.find((item) => item.slug === slug);
   const guestCount = tour ? Math.min(guests, tour.maxGuests) : guests;
@@ -41,13 +44,21 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
       setStatus("invalid");
       return;
     }
+    if (!accepted) {
+      setStatus("agree");
+      return;
+    }
+    if (signature.trim().toLowerCase() !== fullName.trim().toLowerCase() || !signature.trim()) {
+      setStatus("signature");
+      return;
+    }
     setStatus("sending");
     const form = Object.fromEntries(new FormData(event.currentTarget));
     try {
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, tourSlug: tour.slug, guests: guestCount, lang: locale }),
+        body: JSON.stringify({ ...form, tourSlug: tour.slug, guests: guestCount, lang: locale, accepted, signature: signature.trim() }),
       });
       if (!response.ok) {
         setStatus("error");
@@ -108,7 +119,14 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
 
         <label className={label}>
           {labels.name}
-          <input name="name" required autoComplete="name" className={field} />
+          <input
+            name="name"
+            required
+            autoComplete="name"
+            value={fullName}
+            onChange={(event) => setFullName(event.target.value)}
+            className={field}
+          />
         </label>
         <div className="grid gap-5 sm:grid-cols-2">
           <label className={label}>
@@ -124,6 +142,29 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
           {labels.notes}
           <textarea name="notes" rows={3} className={field} />
         </label>
+
+        <fieldset className="rounded-2xl border border-line bg-blush p-6">
+          <legend className="px-2 text-sm font-semibold text-foreground">{labels.policyTitle}</legend>
+          <p className="text-sm leading-relaxed text-muted">{labels.policyText}</p>
+          <label className="mt-5 flex items-start gap-3 text-sm text-foreground">
+            <input
+              type="checkbox"
+              checked={accepted}
+              onChange={(event) => setAccepted(event.target.checked)}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-burgundy"
+            />
+            {labels.agree}
+          </label>
+          <label className={`${label} mt-5`}>
+            {labels.signature}
+            <input
+              value={signature}
+              onChange={(event) => setSignature(event.target.value)}
+              autoComplete="off"
+              className={`${field} font-display text-2xl italic`}
+            />
+          </label>
+        </fieldset>
       </div>
 
       <aside className="lg:sticky lg:top-28 lg:self-start">
@@ -162,6 +203,8 @@ export function CheckoutForm({ locale, tours, labels }: CheckoutFormProps) {
             {status === "sending" ? labels.processing : labels.pay}
           </button>
           {status === "error" && <p className="mt-3 text-sm text-red-700">{labels.error}</p>}
+          {status === "agree" && <p className="mt-3 text-sm text-red-700">{labels.agreeRequired}</p>}
+          {status === "signature" && <p className="mt-3 text-sm text-red-700">{labels.signatureMismatch}</p>}
           {status === "invalid" && <p className="mt-3 text-sm text-red-700">{labels.required}</p>}
           <p className="mt-4 text-center text-xs text-muted">{labels.secure}</p>
         </div>

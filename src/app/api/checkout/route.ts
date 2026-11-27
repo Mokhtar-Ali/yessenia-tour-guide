@@ -14,6 +14,8 @@ type CheckoutPayload = {
   phone?: string;
   notes?: string;
   lang?: string;
+  accepted?: boolean;
+  signature?: string;
 };
 
 function newReference(): string {
@@ -40,6 +42,12 @@ export async function POST(request: Request) {
   }
   if (!name || !email || !/^\S+@\S+\.\S+$/.test(email)) {
     return NextResponse.json({ error: "Name and a valid email are required" }, { status: 400 });
+  }
+
+  // The guest must accept the cancellation policy and sign with their full name. This is the dispute record.
+  const signature = body.signature?.trim() ?? "";
+  if (body.accepted !== true || !signature || signature.toLowerCase() !== name.toLowerCase()) {
+    return NextResponse.json({ error: "Policy must be accepted and signed with your full name" }, { status: 400 });
   }
 
   // Accept only a real calendar date that is today or later (Bogota time is close enough for a date-only check).
@@ -73,6 +81,10 @@ export async function POST(request: Request) {
     guests,
     depositUsd: price.depositUsd,
     mode: session.mode,
+    policyAccepted: true,
+    signedBy: signature,
+    acceptedAt: new Date().toISOString(),
+    ip: request.headers.get("x-forwarded-for") ?? "unknown",
   });
 
   return NextResponse.json({ url: session.url, reference, mode: session.mode });
