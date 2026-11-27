@@ -7,8 +7,6 @@ import { useRef } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
 import { media } from "@/lib/media";
-import { tours } from "@/data/tours";
-import { formatUsd } from "@/lib/pricing";
 import { delay } from "@/lib/reveal";
 import { Words } from "./words";
 
@@ -16,8 +14,6 @@ type HeroProps = {
   locale: Locale;
   hero: Dictionary["hero"];
 };
-
-const lowestPrice = Math.min(...tours.map((tour) => tour.priceUsd));
 
 export function Hero({ locale, hero }: HeroProps) {
   const ref = useRef<HTMLElement>(null);
@@ -49,7 +45,7 @@ export function Hero({ locale, hero }: HeroProps) {
         </p>
 
         <h1 className="font-display max-w-5xl text-[clamp(2.75rem,5.6vw,6rem)] font-light leading-[1.04] text-white">
-          <Words text={hero.title} emphasis />
+          <Words text={hero.title} emphasis="Medellín" />
         </h1>
 
         <p data-reveal="up" style={delay(500)} className="mt-8 max-w-xl text-lg leading-relaxed text-white/80">
@@ -86,17 +82,6 @@ export function Hero({ locale, hero }: HeroProps) {
               sizes="(min-width: 1024px) 40vw, 90vw"
               className="object-cover"
             />
-          </div>
-
-          {/* Front plane: the booking card overlaps the photo so the hero has depth. */}
-          <div
-            data-reveal="up"
-            style={delay(900)}
-            className="absolute -bottom-6 left-4 z-20 max-w-[16rem] rounded-2xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:left-0 lg:-left-10"
-          >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">{hero.cardLabel}</p>
-            <p className="font-display text-4xl font-semibold text-burgundy-deep">{formatUsd(lowestPrice)}</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted">{hero.cardNote}</p>
           </div>
         </div>
       </div>
