@@ -1,33 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CountUp } from "@/components/CountUp";
 import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
-import { ScrollRevealText } from "@/components/ScrollRevealText";
-import { InstagramFeed } from "@/components/InstagramFeed";
+import { InstagramGrid } from "@/components/InstagramGrid";
 import { ToursCarousel } from "@/components/ToursCarousel";
+import Image from "next/image";
 import { Words } from "@/components/words";
 import { YouTubeFacade } from "@/components/YouTubeFacade";
+import { instagramPosts } from "@/data/instagram";
 import { tours } from "@/data/tours";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
+import { media } from "@/lib/media";
 import { delay } from "@/lib/reveal";
-
-/** Posts and reels from Yessenia's Instagram, shown with Instagram's official embed. The first one is her trip planning reel. */
-const instagramCodes = [
-  "DVw_S8ikU6O",
-  "DexQb4jp-Mb",
-  "Dd2adNzlU8H",
-  "DefnCJEkQhC",
-  "DgJV-3gFTxY",
-  "DgGx252lfLX",
-  "DgBc0hGlZkk",
-  "Dfn21MpFemP",
-  "Df3MxEHFR-H",
-  "Dce_9-4lRI4",
-  "DbzWF5-lYcP",
-  "DbEsHWKlYwc",
-  "DZTAK-glAQK",
-];
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -37,26 +20,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero locale={lang} hero={dict.hero} />
-      <Marquee items={dict.marquee} />
 
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-        <dl className="grid grid-cols-2 gap-8 md:grid-cols-4">
-          {dict.stats.map((stat, index) => (
-            <div key={stat.label} data-reveal="up" style={delay(index * 80)}>
-              <dt className="order-2 mt-1 text-sm text-muted">{stat.label}</dt>
-              <dd className="font-display text-5xl font-semibold text-burgundy sm:text-6xl">
-                <CountUp value={stat.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-5 py-24 sm:px-8 sm:py-32">
-        <ScrollRevealText
-          text={dict.statement}
-          className="font-display text-4xl font-semibold leading-[1.15] text-burgundy-deep sm:text-6xl"
-        />
+      <section className="mx-auto max-w-4xl px-5 py-24 sm:px-8 sm:py-28">
+        <p data-reveal="up" className="text-2xl font-light leading-snug text-foreground sm:text-4xl">
+          {dict.statement}
+        </p>
       </section>
 
       <section className="bg-blush py-24">
@@ -83,30 +51,22 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <h2 className="font-display max-w-md text-3xl font-light text-foreground sm:text-4xl">
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div data-reveal="img" className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl">
+          <Image src={media("about me.jpeg")} alt="Yessenia" fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
+        </div>
+        <div>
+          <h2 className="text-3xl font-light text-foreground sm:text-4xl">
             <Words text={dict.why.title} />
           </h2>
+          <ul className="mt-8 divide-y divide-line border-y border-line">
+            {dict.why.lines.map((line, index) => (
+              <li key={line} data-reveal="up" style={delay(index * 80)} className="py-5 text-lg text-foreground/90">
+                {line}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ol className="divide-y divide-line border-y border-line">
-          {dict.why.items.map((item, index) => (
-            <li
-              key={item.title}
-              data-reveal="up"
-              style={delay(index * 80)}
-              className="grid grid-cols-[3.5rem_1fr] gap-4 py-8 sm:grid-cols-[5rem_1fr]"
-            >
-              <span className="font-display text-4xl font-light text-burgundy/40 sm:text-5xl">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <p className="font-display text-2xl font-semibold text-foreground">{item.title}</p>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section className="bg-burgundy-deep py-24 text-white">
@@ -125,17 +85,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <h2 className="font-display text-3xl font-light text-foreground sm:text-4xl">
-          <Words text={dict.instagram.title} />
-        </h2>
-        <p data-reveal="up" style={delay(200)} className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-          {dict.instagram.text}
-        </p>
-        <div data-reveal="up" style={delay(300)} className="mt-10">
-          <InstagramFeed codes={instagramCodes} title={dict.instagram.title} />
-        </div>
-      </section>
+      {instagramPosts.filter((post) => post.image).length >= 3 && (
+        <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+          <h2 className="text-3xl font-light text-foreground sm:text-4xl">
+            <Words text={dict.instagram.title} />
+          </h2>
+          <div data-reveal="up" style={delay(200)} className="mt-10">
+            <InstagramGrid cta={dict.instagram.cta} />
+          </div>
+        </section>
+      )}
 
       {/* Hidden until real guest messages replace the placeholders in the dictionaries (set testimonials.ready to true). */}
       {dict.testimonials.ready && (
@@ -193,7 +152,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <section className="bg-burgundy py-24 text-center text-white">
         <div className="mx-auto max-w-3xl px-5">
           <h2 className="font-display text-3xl font-light sm:text-4xl">
-            <Words text={dict.cta.title} emphasis />
+            <Words text={dict.cta.title} />
           </h2>
           <p data-reveal="up" style={delay(250)} className="mt-5 text-lg text-white/80">
             {dict.cta.text}
