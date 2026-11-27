@@ -18,10 +18,10 @@ function scatterSlots() {
   const slots: { left: number; top: number; width: number; tilt: number; depth: number }[] = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
-      if (c >= 3 && c <= 6 && (r === 1 || r === 2)) continue;
+      if ((c === 4 || c === 5) && (r === 1 || r === 2)) continue;
       const n = r * COLS + c;
       const big = rnd(n + 3) > 0.72;
-      const width = big ? 14.5 : 10.5 + rnd(n + 9) * 2.5;
+      const width = big ? 16 : 12.5 + rnd(n + 9) * 2.5;
       slots.push({
         left: ((c + 0.5) / COLS) * 100 - width / 2 + (rnd(n + 1) - 0.5) * 3,
         top: ((r + 0.5) / ROWS) * 100 - 11 + (rnd(n + 5) - 0.5) * 8,
