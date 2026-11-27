@@ -67,7 +67,7 @@ export function Header({ locale, nav, brand }: HeaderProps) {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link href={localePath(locale)} className={`font-display text-3xl font-semibold tracking-tight transition-colors ${light ? "text-white" : "text-burgundy"}`}>
+        <Link href={localePath(locale)} className={`font-display relative top-1 -ml-3 rounded-full py-1.5 pl-2.5 pr-4 text-[1.7rem] font-semibold tracking-tight transition-colors sm:ml-0 sm:top-0 sm:p-0 sm:text-3xl ${light ? "bg-burgundy-deep/85 text-white backdrop-blur-sm sm:bg-transparent sm:backdrop-blur-none" : "text-burgundy"}`}>
           {brand.name}
         </Link>
 
