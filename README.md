@@ -23,7 +23,7 @@ Open http://localhost:3000. The site redirects to `/en` or `/es` based on the br
 | `src/app/api/contact` | Contact form endpoint (email sending still to do) |
 | `src/dictionaries/en.json`, `es.json` | All site text in both languages |
 | `src/data/tours.ts` | Tours data. Currently placeholder, replace with the Airtable export |
-| `src/lib/pricing.ts` | 30% deposit math |
+| `src/lib/pricing.ts` | 20% deposit math |
 | `src/lib/payments` | Payment providers (Wompi, plus a demo mode) |
 | `src/proxy.ts` | Redirects `/` to the right language |
 
@@ -33,11 +33,11 @@ Burgundy `#6d1230` with deep burgundy `#470a1e`, a blush tint and a small gold a
 
 ## Payments
 
-Deposit is 30% of the total, paid online. The remaining 70% is paid on the day.
+Deposit is 20% of the total, paid online. The remaining 80% is paid in cash or PayPal when guest and guide meet. Guests must accept the cancellation policy and sign with their full name at checkout; the server logs the signature, time and IP with the booking (demo: console only, nothing is stored or emailed yet).
 
 With no payment keys set, checkout runs in **demo mode**: it goes straight to the success page and no money moves. To go live, copy `.env.example` to `.env.local`, fill in the Wompi keys, and add the same variables in Vercel.
 
-Wompi Colombia only accepts COP, so the USD deposit is converted using `USD_COP_RATE`. The booking price is always recomputed on the server from the tour data.
+Prices show in USD. Wompi Colombia only accepts COP, so the USD deposit is converted using `USD_COP_RATE` at checkout. The booking price is always recomputed on the server from the tour data.
 
 ## Still to do
 
