@@ -48,7 +48,7 @@ export function Header({ locale, nav, brand }: HeaderProps) {
   }, []);
 
   // Pages that open with a dark burgundy hero: home, tours, tour detail. Header text is white there until you scroll.
-  const darkHero = /^\/(en|es)(\/tours(\/.*)?)?$/.test(pathname);
+  const darkHero = /^\/(en|es)(\/tours(\/.*)?|\/about)?$/.test(pathname);
   const light = darkHero && !scrolled && !open;
 
   const pathFor = (target: Locale) => pathname.replace(/^\/(en|es)/, `/${target}`) || `/${target}`;
