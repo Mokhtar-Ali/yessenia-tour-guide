@@ -140,7 +140,9 @@
     "all": "Todos",
     "from": "Desde",
     "perPerson": "por tour",
-    "details": "Ver detalles"
+    "details": "Ver detalles",
+    "cta": "Elige un tour, o arma un itinerario completo para todos los días que estés en Medellín.",
+    "ctaTour": "Elegir un tour"
   },
   "tour": {
     "duration": "Duración",
@@ -262,8 +264,10 @@
     "phone": "Teléfono / WhatsApp",
     "sending": "Enviando...",
     "error": "Algo salió mal. Inténtalo de nuevo.",
-    "sentTitle": "Itinerario enviado",
+    "sentTitle": "¡Gracias, {name}!",
     "sentText": "Yessenia tiene tu plan y te responderá a {email}.",
-    "again": "Planear otro"
+    "again": "Planear otro",
+    "sentNote": "Está feliz de mostrarte Medellín.",
+    "photoCaption": "Planeemos tus días en Medellín"
   }
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { media } from "@/lib/media";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useOffDays } from "@/lib/availability";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -28,6 +30,7 @@ export function ItineraryBuilder({
   const [guests, setGuests] = useState(2);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [sentTo, setSentTo] = useState("");
+  const [sentName, setSentName] = useState("");
 
   const loc = locale === "es" ? "es-CO" : "en-US";
   const base = today ? new Date(`${today.slice(0, 7)}-01T12:00:00`) : null;
@@ -79,6 +82,7 @@ export function ItineraryBuilder({
         return;
       }
       setSentTo(String(form.get("email")));
+      setSentName(String(form.get("name")).trim().split(" ")[0]);
       setPlan({});
       setStatus("sent");
     } catch {
@@ -143,10 +147,17 @@ export function ItineraryBuilder({
 
       <div className="space-y-4">
         {status === "sent" ? (
-          <div className="rounded-3xl bg-burgundy-deep p-8 text-white">
-            <h3 className="text-2xl font-semibold">{labels.sentTitle}</h3>
-            <p className="mt-3 text-sm text-white/80">{labels.sentText.replace("{email}", sentTo)}</p>
-            <button type="button" onClick={() => setStatus("idle")} className="mt-6 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold hover:bg-white/10">{labels.again}</button>
+          <div className="overflow-hidden rounded-3xl bg-burgundy-deep text-white">
+            <div className="relative aspect-[16/10] w-full">
+              <Image src={media("about me.jpeg")} alt="Yessenia" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_25%]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-burgundy-deep via-burgundy-deep/20 to-transparent" />
+            </div>
+            <div className="p-8 pt-2">
+              <h3 className="font-display text-4xl font-light">{labels.sentTitle.replace("{name}", sentName)}</h3>
+              <p className="mt-3 text-white/85">{labels.sentText.replace("{email}", sentTo)}</p>
+              <p className="mt-2 text-sm text-white/70">{labels.sentNote}</p>
+              <button type="button" onClick={() => setStatus("idle")} className="mt-6 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold hover:bg-white/10">{labels.again}</button>
+            </div>
           </div>
         ) : dates.length === 0 ? (
           <p className="rounded-3xl border border-dashed border-burgundy/40 bg-white p-8 text-sm text-muted">{labels.empty}</p>
@@ -219,6 +230,13 @@ export function ItineraryBuilder({
               </div>
               {status === "error" && <p className="text-sm text-white">{labels.error}</p>}
             </form>
+          </div>
+        )}
+        {status !== "sent" && (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-3xl">
+            <Image src={media("about me.jpeg")} alt="Yessenia" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_25%]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-burgundy-deep/85 via-transparent to-transparent" />
+            <p className="absolute bottom-5 left-6 right-6 font-display text-2xl text-white sm:text-3xl">{labels.photoCaption}</p>
           </div>
         )}
       </div>

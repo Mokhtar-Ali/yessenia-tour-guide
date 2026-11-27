@@ -32,10 +32,17 @@ export default async function ToursPage({ params }: PageProps<"/[lang]/tours">) 
           <p suppressHydrationWarning data-reveal="up" style={delay(250)} className="mt-6 max-w-xl text-lg text-white/75">
             {dict.toursPage.subtitle}
           </p>
+          <p suppressHydrationWarning data-reveal="up" style={delay(400)} className="mt-8 max-w-2xl text-xl font-semibold leading-snug text-white">
+            {dict.toursPage.cta}
+          </p>
+          <div suppressHydrationWarning data-reveal="up" style={delay(550)} className="mt-6 flex flex-wrap gap-3">
+            <a href="#tours" className="btn-signal rounded-full px-7 py-3.5 font-semibold">{dict.toursPage.ctaTour}</a>
+            <a href="#itinerary" className="rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10">{dict.featured.makeItinerary}</a>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <section id="tours" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8">
         <ToursGrid tours={tours} locale={lang} labels={{ ...dict.toursPage, ...dict.tour }} />
       </section>
 

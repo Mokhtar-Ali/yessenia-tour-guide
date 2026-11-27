@@ -140,7 +140,9 @@
     "all": "All",
     "from": "From",
     "perPerson": "per tour",
-    "details": "View details"
+    "details": "View details",
+    "cta": "Choose one tour, or build a full itinerary for every day you are in Medellín.",
+    "ctaTour": "Choose a tour"
   },
   "tour": {
     "duration": "Duration",
@@ -262,8 +264,10 @@
     "phone": "Phone / WhatsApp",
     "sending": "Sending...",
     "error": "Something went wrong. Please try again.",
-    "sentTitle": "Itinerary sent",
+    "sentTitle": "Thank you, {name}!",
     "sentText": "Yessenia has your plan and will reply to {email}.",
-    "again": "Plan another"
+    "again": "Plan another",
+    "sentNote": "She is excited to show you Medellín.",
+    "photoCaption": "Let's plan your days in Medellín"
   }
 }
