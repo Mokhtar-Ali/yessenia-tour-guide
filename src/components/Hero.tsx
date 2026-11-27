@@ -48,8 +48,8 @@ export function Hero({ locale, hero }: HeroProps) {
           {hero.eyebrow}
         </p>
 
-        <h1 className="font-display max-w-4xl text-5xl font-light leading-[1.02] text-white sm:text-7xl lg:text-7xl xl:text-8xl">
-          <Words text={hero.title} />
+        <h1 className="font-display max-w-5xl text-[clamp(2.75rem,5.6vw,6rem)] font-light leading-[1.04] text-white">
+          <Words text={hero.title} emphasis />
         </h1>
 
         <p data-reveal="up" style={delay(500)} className="mt-8 max-w-xl text-lg leading-relaxed text-white/80">

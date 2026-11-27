@@ -2,15 +2,17 @@ import { Fragment, type CSSProperties } from "react";
 
 type WordsProps = {
   text: string;
+  /** Set the last word heavier. Use on one or two headlines, not every one. */
+  emphasis?: boolean;
 };
 
 /**
  * Splits a title into words that slide up from behind a mask once the title scrolls into view.
  * The text stays real text, so screen readers and search engines read the title normally.
- * The last word is the key word and is set heavier, so a light headline still has one bold word.
+ * With emphasis, the last word is set heavier.
  * Animation is driven by the data-reveal attribute and the CSS in globals.css.
  */
-export function Words({ text }: WordsProps) {
+export function Words({ text, emphasis = false }: WordsProps) {
   const words = text.split(" ").filter(Boolean);
   return (
     <span data-reveal="words">
@@ -18,7 +20,7 @@ export function Words({ text }: WordsProps) {
         <Fragment key={`${word}-${index}`}>
           <span className="word-mask">
             <span
-              className={index === words.length - 1 ? "word font-semibold" : "word"}
+              className={emphasis && index === words.length - 1 ? "word font-semibold" : "word"}
               style={{ "--i": index } as CSSProperties}
             >
               {word}
