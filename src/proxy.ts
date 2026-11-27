@@ -11,6 +11,15 @@ function pickLocale(request: NextRequest): string {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // dashboard.<her domain> shows the dashboard. /dashboard also works on any host for local demos.
+  const host = request.headers.get("host") ?? "";
+  if (host.startsWith("dashboard.")) {
+    request.nextUrl.pathname = "/dashboard";
+    return NextResponse.rewrite(request.nextUrl);
+  }
+  if (pathname === "/dashboard") return;
+
   const hasLocale = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );
