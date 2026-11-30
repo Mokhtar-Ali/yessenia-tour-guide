@@ -1,11 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { calculatePrice } from "@/lib/pricing";
 import { PageTitle, usd } from "./ui";
 
 export type TourImage = { id: string; name: string; url: string };
 /** images[0] is the main photo; the rest form the carousel on the tour page. */
-export type TourRow = { slug: string; name: string; priceUsd: number; active: boolean; maxGuests: number; images: TourImage[] };
+export type TourRow = { slug: string; name: string; priceUsd: number; active: boolean; maxGuests: number; images: TourImage[]; custom?: boolean };
 
 export function ToursView({ rows, setRows }: { rows: TourRow[]; setRows: (rows: TourRow[]) => void }) {
   const patch = (slug: string, p: Partial<TourRow>) => setRows(rows.map((r) => (r.slug === slug ? { ...r, ...p } : r)));
@@ -26,16 +27,53 @@ export function ToursView({ rows, setRows }: { rows: TourRow[]; setRows: (rows: 
     if (gone) URL.revokeObjectURL(gone.url);
     patch(row.slug, { images: row.images.filter((i) => i.id !== id) });
   };
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState({ name: "", priceUsd: "", maxGuests: "8" });
+  const canAdd = draft.name.trim().length > 1 && Number(draft.priceUsd) > 0;
+  function addTour(e: React.FormEvent) {
+    e.preventDefault();
+    if (!canAdd) return;
+    // Demo: the new tour lives in this browser only. With the database connected it is saved and appears on the public Tours page.
+    const slug = `${draft.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${rows.length + 1}`;
+    setRows([{ slug, name: draft.name.trim(), priceUsd: Number(draft.priceUsd), active: true, maxGuests: Math.max(1, Number(draft.maxGuests) || 1), images: [], custom: true }, ...rows]);
+    setDraft({ name: "", priceUsd: "", maxGuests: "8" });
+    setAdding(false);
+  }
+  const removeTour = (slug: string) => setRows(rows.filter((r) => r.slug !== slug));
+  const field = "mt-2 w-full rounded-xl border border-line px-4 py-2.5 outline-none focus:border-burgundy";
   return (
     <div className="space-y-6">
       <PageTitle lead="Your" word="tours" text="One price per tour, whatever the group size. Guests pay 20% online and the rest in cash or PayPal." />
+      {adding ? (
+        <form onSubmit={addTour} className="rounded-3xl border border-burgundy bg-white p-6">
+          <h2 className="text-lg font-semibold">Add a tour</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-[2fr_1fr_1fr]">
+            <label className="text-sm"><span className="text-xs font-semibold uppercase tracking-widest text-muted">Tour name</span>
+              <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Rooftop night out" className={field} autoFocus /></label>
+            <label className="text-sm"><span className="text-xs font-semibold uppercase tracking-widest text-muted">Price (USD)</span>
+              <input type="number" min={1} value={draft.priceUsd} onChange={(e) => setDraft({ ...draft, priceUsd: e.target.value })} className={field} /></label>
+            <label className="text-sm"><span className="text-xs font-semibold uppercase tracking-widest text-muted">Max guests</span>
+              <input type="number" min={1} value={draft.maxGuests} onChange={(e) => setDraft({ ...draft, maxGuests: e.target.value })} className={field} /></label>
+          </div>
+          <p className="mt-3 text-xs text-muted">After saving, add photos on the new card. Description, duration and what is included come next.</p>
+          <div className="mt-5 flex gap-3">
+            <button type="submit" disabled={!canAdd} className="rounded-full bg-burgundy px-6 py-2.5 text-sm font-semibold text-white transition disabled:opacity-40">Add tour</button>
+            <button type="button" onClick={() => setAdding(false)} className="rounded-full border border-line px-6 py-2.5 text-sm font-semibold transition hover:bg-blush">Cancel</button>
+          </div>
+        </form>
+      ) : (
+        <button type="button" onClick={() => setAdding(true)} className="rounded-full bg-burgundy px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-burgundy-deep">+ Add a tour</button>
+      )}
       <div className="grid gap-4 lg:grid-cols-2">
         {rows.map((r) => {
           const price = calculatePrice(r.priceUsd);
           return (
             <div key={r.slug} className={`rounded-3xl border border-line bg-white p-6 transition ${r.active ? "" : "opacity-60"}`}>
               <div className="flex items-start justify-between gap-4">
-                <h2 className="text-lg font-semibold">{r.name}</h2>
+                <div>
+                  <h2 className="text-lg font-semibold">{r.name}</h2>
+                  {r.custom && <button type="button" onClick={() => removeTour(r.slug)} className="mt-1 text-xs font-semibold text-burgundy hover:underline">Remove this tour</button>}
+                </div>
                 <label className="flex cursor-pointer items-center gap-2 text-sm">
                   <input type="checkbox" checked={r.active} onChange={(e) => patch(r.slug, { active: e.target.checked })} className="h-4 w-4 accent-[#6d1230]" />
                   Open for booking
