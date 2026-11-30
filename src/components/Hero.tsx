@@ -24,7 +24,6 @@ export function Hero({ locale, hero, itineraryLabel }: HeroProps) {
 
   return (
     <section ref={ref} className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-burgundy-deep lg:items-center">
-      {/* TODO: replace this gradient with a hero video or photo of Medellín */}
       <motion.div
         style={{ y: shift }}
         className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,#8f1b43_0%,#6d1230_35%,#470a1e_70%,#1a0309_100%)]"
