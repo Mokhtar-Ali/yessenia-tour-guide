@@ -55,7 +55,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <h2 className="mb-10 max-w-2xl text-3xl font-light sm:text-4xl">{dict.talk.title}</h2>
           <TalkingVideos
-            open={dict.talk.open}
             items={["DSLTwBVEX1T", "DVw_S8ikU6O", "DIxRrrjsDYp"].map((code, i) => ({ code, slide: undefined, label: dict.talk.items[i] }))}
           />
         </div>
