@@ -140,8 +140,9 @@
     "all": "Todos",
     "from": "Desde",
     "perPerson": "por tour",
+    "priceOnWhatsApp": "Precio confirmado por WhatsApp",
     "details": "Ver detalles",
-    "cta": "Elige un tour, o arma un itinerario completo para todos los días que estés en Medellín.",
+    "cta": "Elige un tour y resérvalo por WhatsApp.",
     "ctaTour": "Elegir un tour"
   },
   "tour": {

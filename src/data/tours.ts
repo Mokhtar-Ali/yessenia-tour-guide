@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { media } from "@/lib/media";
 
 type Localized = Record<Locale, string>;
 type LocalizedList = Record<Locale, string[]>;
@@ -6,217 +7,133 @@ type LocalizedList = Record<Locale, string[]>;
 export type Tour = {
   slug: string;
   name: Localized;
+  /** First line of Yessenia's description, shown as the tagline. */
   summary: Localized;
+  /** The rest of her description. */
   description: Localized;
-  category: Localized;
-  /** Price per tour in USD, the same for any group size up to maxGuests */
-  priceUsd: number;
-  durationHours: number;
-  maxGuests: number;
-  meetingPoint: Localized;
-  included: LocalizedList;
-  highlights: LocalizedList;
-  /** Path under /public, e.g. /images/tours/comuna-13.jpg. Falls back to a burgundy gradient when empty. */
-  image?: string;
-  featured?: boolean;
+  /** All photos in order. The first four are the main ones and rotate on the tour card. */
+  images: string[];
+  /** Not provided by Yessenia yet: shown only when filled in. */
+  category?: Localized;
+  priceUsd?: number;
+  durationHours?: number;
+  maxGuests?: number;
+  meetingPoint?: Localized;
+  included?: LocalizedList;
+  highlights?: LocalizedList;
 };
 
 /**
- * PLACEHOLDER DATA. Replace with the Airtable export.
- * Plan: export the Airtable table to CSV, then run `npm run import:tours` (to be added)
- * to regenerate this file. Prices, names and descriptions below are examples only.
+ * Photos are named <slug>-01.jpg, <slug>-02.jpg, ... (cover first) and live in the same Cloudflare R2 bucket as her other media,
+ * not in this repo. To preview before they are uploaded, put the files in public/images/tours-local (git-ignored)
+ * and set NEXT_PUBLIC_LOCAL_PHOTOS=1 in .env.local.
+ */
+function photos(slug: string, count: number): string[] {
+  const local = process.env.NEXT_PUBLIC_LOCAL_PHOTOS === "1";
+  return Array.from({ length: count }, (_, i) => {
+    const name = `${slug}-${String(i + 1).padStart(2, "0")}.jpg`;
+    return local ? `/images/tours-local/${name}` : media(name);
+  });
+}
+
+/**
+ * Real tours from Yessenia (descriptions as she wrote them; Spanish translated for her review).
+ * Still missing from her: price, hours, what is included, meeting point, group size.
  */
 export const tours: Tour[] = [
   {
     slug: "comuna-13-graffiti-tour",
-    name: { en: "Comuna 13 Graffiti Tour", es: "Tour de Grafiti Comuna 13" },
+    name: { en: "Comuna 13 + Graffiti Tour", es: "Comuna 13 + Tour de Grafiti" },
     summary: {
-      en: "Street art, escalators and stories of transformation.",
-      es: "Arte urbano, escaleras eléctricas e historias de transformación.",
+      en: "Discover the powerful social transformation of Comuna 13 through its vibrant street art, outdoor escalators, and viewpoints.",
+      es: "Descubre la poderosa transformación social de la Comuna 13 a través de su vibrante arte urbano, sus escaleras eléctricas al aire libre y sus miradores.",
     },
     description: {
-      en: "Walk through one of Medellín's most inspiring neighborhoods with a local guide. Ride the outdoor escalators, see the murals up close and hear the stories behind them from someone who knows the neighborhood.",
-      es: "Recorre uno de los barrios más inspiradores de Medellín con una guía local. Sube por las escaleras eléctricas al aire libre, mira los murales de cerca y escucha las historias detrás de ellos de alguien que conoce el barrio.",
+      en: "A respectful, safe, and personal journey into one of Medellín's most inspiring stories.",
+      es: "Un recorrido respetuoso, seguro y personal por una de las historias más inspiradoras de Medellín.",
     },
-    category: { en: "City & Culture", es: "Ciudad y Cultura" },
-    priceUsd: 120,
-    durationHours: 4,
-    maxGuests: 12,
-    meetingPoint: { en: "El Poblado, hotel pickup", es: "El Poblado, recogida en hotel" },
-    included: {
-      en: ["Local guide", "Metro tickets", "Bottled water"],
-      es: ["Guía local", "Tiquetes de metro", "Agua embotellada"],
-    },
-    highlights: {
-      en: ["Outdoor escalators", "Street art stories", "Local snacks"],
-      es: ["Escaleras eléctricas al aire libre", "Historias del arte urbano", "Snacks locales"],
-    },
-    featured: true,
+    images: photos("comuna-13-graffiti-tour", 7),
   },
   {
-    slug: "guatape-and-la-piedra",
-    name: { en: "Guatapé & El Peñón", es: "Guatapé y El Peñón" },
+    slug: "pueblito-paisa",
+    name: { en: "Pueblito Paisa", es: "Pueblito Paisa" },
     summary: {
-      en: "Colorful town, lake views and the famous rock.",
-      es: "Pueblo colorido, vistas al lago y la famosa piedra.",
+      en: "A charming replica of a traditional Antioquian town on top of Cerro Nutibara.",
+      es: "Una encantadora réplica de un pueblo tradicional antioqueño en la cima del Cerro Nutibara.",
     },
     description: {
-      en: "A full day trip to Guatapé with transport and a local guide. Enjoy the colorful streets of the town, the lake views and the climb up the famous rock, with time to eat and take photos along the way.",
-      es: "Una excursión de día completo a Guatapé con transporte y guía local. Disfruta las calles coloridas del pueblo, las vistas al lago y la subida a la famosa piedra, con tiempo para comer y tomar fotos en el camino.",
+      en: "Enjoy colonial-style architecture, panoramic views of Medellín, and a peaceful taste of authentic paisa culture.",
+      es: "Disfruta de arquitectura de estilo colonial, vistas panorámicas de Medellín y un tranquilo sabor de la auténtica cultura paisa.",
     },
-    category: { en: "Day Trips", es: "Excursiones" },
-    priceUsd: 180,
-    durationHours: 10,
-    maxGuests: 10,
-    meetingPoint: { en: "El Poblado, hotel pickup", es: "El Poblado, recogida en hotel" },
-    included: {
-      en: ["Private transport", "Local guide", "Breakfast"],
-      es: ["Transporte privado", "Guía local", "Desayuno"],
-    },
-    highlights: {
-      en: ["Climb the rock", "Boat ride option", "Colorful streets"],
-      es: ["Sube la piedra", "Opción de paseo en bote", "Calles coloridas"],
-    },
-    featured: true,
+    images: photos("pueblito-paisa", 6),
   },
   {
-    slug: "coffee-farm-experience",
-    name: { en: "Coffee Farm Experience", es: "Experiencia en Finca Cafetera" },
+    slug: "botanical-garden",
+    name: { en: "Botanical Garden", es: "Jardín Botánico" },
     summary: {
-      en: "From bean to cup on a working farm.",
-      es: "Del grano a la taza en una finca real.",
+      en: "A peaceful walk through one of Medellín's green lungs.",
+      es: "Un paseo tranquilo por uno de los pulmones verdes de Medellín.",
     },
     description: {
-      en: "Learn how Colombian coffee is grown, processed and brewed. Walk the farm, pick your own beans and finish with a tasting of freshly made coffee in the countryside.",
-      es: "Aprende cómo se cultiva, procesa y prepara el café colombiano. Recorre la finca, recoge tus propios granos y termina con una cata de café recién preparado en el campo.",
+      en: "Enjoy orchids, butterflies, lakes, and quiet spaces, ideal for nature lovers looking for calm inside the city.",
+      es: "Disfruta de orquídeas, mariposas, lagos y espacios tranquilos, ideal para los amantes de la naturaleza que buscan calma dentro de la ciudad.",
     },
-    category: { en: "Food & Drink", es: "Gastronomía" },
-    priceUsd: 150,
-    durationHours: 6,
-    maxGuests: 10,
-    meetingPoint: { en: "El Poblado, hotel pickup", es: "El Poblado, recogida en hotel" },
-    included: {
-      en: ["Transport", "Farm tour", "Coffee tasting"],
-      es: ["Transporte", "Recorrido por la finca", "Cata de café"],
-    },
-    highlights: {
-      en: ["Pick your own beans", "Tasting session", "Lunch option"],
-      es: ["Recoge tus granos", "Sesión de cata", "Opción de almuerzo"],
-    },
-    featured: true,
+    images: photos("botanical-garden", 8),
   },
   {
-    slug: "medellin-food-tour",
-    name: { en: "Medellín Food Tour", es: "Tour Gastronómico de Medellín" },
+    slug: "parque-arvi",
+    name: { en: "Parque Arví", es: "Parque Arví" },
     summary: {
-      en: "Taste local flavors from markets to hidden kitchens.",
-      es: "Prueba sabores locales desde plazas de mercado hasta cocinas escondidas.",
+      en: "A natural reserve just outside the city, perfect for fresh air and nature.",
+      es: "Una reserva natural a las afueras de la ciudad, perfecta para el aire fresco y la naturaleza.",
     },
     description: {
-      en: "A guided tasting walk through the city's best-loved food spots. Try traditional dishes, fresh fruit and local sweets while learning the story behind each one.",
-      es: "Un recorrido guiado de degustación por los sitios de comida más queridos de la ciudad. Prueba platos tradicionales, fruta fresca y dulces locales mientras conoces la historia de cada uno.",
+      en: "Enjoy walking trails, local markets, and a peaceful escape surrounded by mountains and green landscapes.",
+      es: "Disfruta de senderos para caminar, mercados locales y un escape tranquilo rodeado de montañas y paisajes verdes.",
     },
-    category: { en: "Food & Drink", es: "Gastronomía" },
-    priceUsd: 140,
-    durationHours: 4,
-    maxGuests: 8,
-    meetingPoint: { en: "Centro, meeting spot shared after booking", es: "Centro, punto de encuentro compartido tras reservar" },
-    included: {
-      en: ["Local guide", "All tastings", "Drinks"],
-      es: ["Guía local", "Todas las degustaciones", "Bebidas"],
-    },
-    highlights: {
-      en: ["Traditional market", "Street food", "Local sweets"],
-      es: ["Plaza de mercado tradicional", "Comida callejera", "Dulces locales"],
-    },
+    images: photos("parque-arvi", 9),
   },
   {
-    slug: "city-history-and-botero",
-    name: { en: "City History & Botero", es: "Historia de la Ciudad y Botero" },
+    slug: "barrio-prado",
+    name: { en: "Barrio Prado", es: "Barrio Prado" },
     summary: {
-      en: "Downtown landmarks, art and the story of Medellín.",
-      es: "Lugares del centro, arte y la historia de Medellín.",
+      en: "A historic and elegant neighborhood known for its beautiful republican architecture, quiet streets, and cultural charm.",
+      es: "Un barrio histórico y elegante, conocido por su hermosa arquitectura republicana, sus calles tranquilas y su encanto cultural.",
     },
     description: {
-      en: "Explore the heart of the city and its most famous sculptures. Learn how Medellín grew and changed, with plenty of stops for photos and stories along the way.",
-      es: "Explora el corazón de la ciudad y sus esculturas más famosas. Conoce cómo creció y cambió Medellín, con muchas paradas para fotos e historias en el camino.",
+      en: "A refined side of Medellín that few visitors discover.",
+      es: "Un lado refinado de Medellín que pocos visitantes descubren.",
     },
-    category: { en: "City & Culture", es: "Ciudad y Cultura" },
-    priceUsd: 120,
-    durationHours: 3,
-    maxGuests: 12,
-    meetingPoint: { en: "Plaza Botero", es: "Plaza Botero" },
-    included: {
-      en: ["Local guide", "Metro tickets"],
-      es: ["Guía local", "Tiquetes de metro"],
-    },
-    highlights: {
-      en: ["Botero sculptures", "Historic center", "Local stories"],
-      es: ["Esculturas de Botero", "Centro histórico", "Historias locales"],
-    },
+    images: photos("barrio-prado", 12),
   },
   {
-    slug: "medellin-nightlife-tour",
-    name: { en: "Medellín Nightlife Tour", es: "Tour de Vida Nocturna de Medellín" },
+    slug: "manrique-comuna-3",
+    name: { en: "Manrique & Comuna 3", es: "Manrique y Comuna 3" },
     summary: {
-      en: "Go out in El Poblado safely, with a guide who knows the scene.",
-      es: "Sal por El Poblado con seguridad, con una guía que conoce el ambiente.",
+      en: "An authentic local experience through one of Medellín's traditional hillside neighborhoods.",
+      es: "Una auténtica experiencia local por uno de los barrios tradicionales de ladera de Medellín.",
     },
     description: {
-      en: "A guided night out with Yessenia: the best spots for music, drinks and dancing, with safe rides between stops and a local who makes sure you have a great time.",
-      es: "Una noche guiada con Yessenia: los mejores sitios para música, tragos y baile, con transporte seguro entre paradas y una local que se asegura de que la pases genial.",
+      en: "Street art, viewpoints, everyday life, and real stories that show another face of the city.",
+      es: "Arte urbano, miradores, vida cotidiana e historias reales que muestran otra cara de la ciudad.",
     },
-    category: { en: "Nightlife", es: "Vida nocturna" },
-    priceUsd: 90,
-    durationHours: 5,
-    maxGuests: 10,
-    meetingPoint: { en: "El Poblado, shared after booking", es: "El Poblado, compartido tras reservar" },
-    included: {
-      en: ["Local guide", "Safe rides between stops", "Entry to the venues"],
-      es: ["Guía local", "Transporte seguro entre paradas", "Entrada a los lugares"],
-    },
-    highlights: {
-      en: ["Local bars and music", "Dancing", "Safe from start to finish"],
-      es: ["Bares y música local", "Baile", "Seguro de principio a fin"],
-    },
-    featured: true,
+    images: photos("manrique-comuna-3", 11),
   },
   {
-    slug: "salsa-night-out",
-    name: { en: "Salsa Night Out", es: "Noche de Salsa" },
+    slug: "centro-medellin",
+    name: { en: "Centro (Downtown Medellín)", es: "Centro de Medellín" },
     summary: {
-      en: "Learn a few steps, then dance the night away.",
-      es: "Aprende unos pasos y baila toda la noche.",
+      en: "Explore the historic heart of the city.",
+      es: "Explora el corazón histórico de la ciudad.",
     },
     description: {
-      en: "Start with a short salsa lesson, then head out with Yessenia to a local dance spot. No experience needed, just good energy.",
-      es: "Empieza con una clase corta de salsa y sal con Yessenia a un sitio de baile local. No necesitas experiencia, solo buena energía.",
+      en: "Museums, plazas, architecture, street life, and the energy of everyday Medellín in a guided and safe experience.",
+      es: "Museos, plazas, arquitectura, vida de calle y la energía del Medellín de todos los días en una experiencia guiada y segura.",
     },
-    category: { en: "Nightlife", es: "Vida nocturna" },
-    priceUsd: 80,
-    durationHours: 4,
-    maxGuests: 10,
-    meetingPoint: { en: "El Poblado, shared after booking", es: "El Poblado, compartido tras reservar" },
-    included: {
-      en: ["Local guide", "Salsa lesson", "Safe ride back"],
-      es: ["Guía local", "Clase de salsa", "Transporte seguro de regreso"],
-    },
-    highlights: {
-      en: ["Beginner-friendly lesson", "Local dance spot", "Safe ride back"],
-      es: ["Clase para principiantes", "Sitio de baile local", "Regreso seguro"],
-    },
+    images: photos("centro-medellin", 16),
   },
 ];
 
 export function getTour(slug: string): Tour | undefined {
   return tours.find((tour) => tour.slug === slug);
-}
-
-export function getFeaturedTours(): Tour[] {
-  const featured = tours.filter((tour) => tour.featured);
-  return featured.length > 0 ? featured : tours.slice(0, 3);
-}
-
-export function getCategories(locale: Locale): string[] {
-  return Array.from(new Set(tours.map((tour) => tour.category[locale])));
 }
