@@ -65,13 +65,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!isLocale(lang)) return {};
   const dict = await getDictionary(lang);
   const title = `${dict.brand.name} | ${dict.brand.tagline}`;
-  // A small copy made by Next's image optimizer: social apps such as WhatsApp skip preview images that are too large.
-  const image = {
-    url: `/_next/image?url=${encodeURIComponent(media("about me.jpeg"))}&w=640&q=75`,
-    width: 640,
-    height: 800,
-    alt: dict.about.title,
-  };
+  // 1200x630 share images kept in R2 (share-en.jpg, share-es.jpg): the hero look without buttons, small enough for WhatsApp.
+  const image = { url: media(`share-${lang}.jpg`), width: 1200, height: 630, alt: dict.hero.title };
   return {
     metadataBase: new URL(siteUrl()),
     title: {
