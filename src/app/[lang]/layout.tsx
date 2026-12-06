@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { localePath } from "@/lib/i18n";
+import { media } from "@/lib/media";
 import { RevealObserver } from "@/components/reveal-observer";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 
@@ -52,18 +53,42 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
+/** Public site address, used to build absolute links for social previews. Set NEXT_PUBLIC_SITE_URL once the domain is final. */
+function siteUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (!configured) return "http://localhost:3000";
+  return configured.startsWith("http") ? configured : `https://${configured}`;
+}
+
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const dict = await getDictionary(lang);
+  const title = `${dict.brand.name} | ${dict.brand.tagline}`;
+  const image = { url: media("about me.jpeg"), alt: dict.about.title };
   return {
+    metadataBase: new URL(siteUrl()),
     title: {
-      default: `${dict.brand.name} | ${dict.brand.tagline}`,
+      default: title,
       template: `%s | ${dict.brand.name}`,
     },
     description: dict.hero.subtitle,
     alternates: {
       languages: { en: "/en", es: "/es" },
+    },
+    openGraph: {
+      type: "website",
+      siteName: dict.brand.name,
+      title,
+      description: dict.hero.subtitle,
+      locale: lang === "es" ? "es_CO" : "en_US",
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: dict.hero.subtitle,
+      images: [image.url],
     },
   };
 }
