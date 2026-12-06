@@ -5,7 +5,7 @@ import Link from "next/link";
 import { delay } from "@/lib/reveal";
 import { Words } from "@/components/words";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
-import { media } from "@/lib/media";
+import { sitePhoto } from "@/lib/media";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
@@ -54,7 +54,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-white/25" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-burgundy">
               <Image
-                src={media("about me.jpeg")}
+                src={sitePhoto("about me.jpeg")}
                 alt="Yessenia"
                 fill
                 priority

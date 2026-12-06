@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { localePath } from "@/lib/i18n";
-import { media } from "@/lib/media";
+import { sitePhoto } from "@/lib/media";
 import { RevealObserver } from "@/components/reveal-observer";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 
@@ -66,7 +66,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const dict = await getDictionary(lang);
   const title = `${dict.brand.name} | ${dict.brand.tagline}`;
   // 1200x630 share images kept in R2 (share-en.jpg, share-es.jpg): the hero look without buttons, small enough for WhatsApp.
-  const image = { url: media(`share-${lang}.jpg`), width: 1200, height: 630, alt: dict.hero.title };
+  const image = { url: sitePhoto(`share-${lang}.jpg`), width: 1200, height: 630, alt: dict.hero.title };
   return {
     metadataBase: new URL(siteUrl()),
     title: {

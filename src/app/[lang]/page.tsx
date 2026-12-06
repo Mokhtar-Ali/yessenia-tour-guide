@@ -12,7 +12,7 @@ import { YouTubeFacade } from "@/components/YouTubeFacade";
 import { instagramPosts } from "@/data/instagram";
 import { tours } from "@/data/tours";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
-import { media } from "@/lib/media";
+import { sitePhoto } from "@/lib/media";
 import { delay } from "@/lib/reveal";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
@@ -62,7 +62,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div suppressHydrationWarning data-reveal="img" className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl">
-          <Image src={media("about me.jpeg")} alt="Yessenia" fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
+          <Image src={sitePhoto("about me.jpeg")} alt="Yessenia" fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
         </div>
         <div>
           <h2 className="text-3xl font-light text-foreground sm:text-4xl">

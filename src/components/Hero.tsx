@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
-import { media } from "@/lib/media";
+import { sitePhoto } from "@/lib/media";
 import { delay } from "@/lib/reveal";
 import { Words } from "./words";
 
@@ -74,7 +74,7 @@ export function Hero({ locale, hero }: HeroProps) {
           className="absolute inset-x-0 -top-[50px] bottom-0 -z-[1] lg:inset-y-0 lg:left-auto lg:right-0 lg:z-10 lg:w-[56%]"
         >
           <Image
-            src={media("about me.jpeg")}
+            src={sitePhoto("about me.jpeg")}
             alt="Yessenia"
             fill
             priority
