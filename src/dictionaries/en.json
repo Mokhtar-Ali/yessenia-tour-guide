@@ -13,7 +13,7 @@
   "hero": {
     "eyebrow": "Medellín, Colombia",
     "title": "See the real Medellín with someone who loves it",
-    "subtitle": "Explore Medellín by day, and enjoy its nightlife safely and with lots of fun, guided by Yessenia and her team.",
+    "subtitle": "Explore Medellín by day, and enjoy its nightlife safely and with lots of fun, guided by Yessenia.",
     "cta": "Explore tours",
     "cta2": "Talk to Yessenia",
     "cardLabel": "Tours from",
@@ -30,7 +30,7 @@
     "title": "Why travel with Yessenia",
     "lines": [
       "Tours in English and Spanish.",
-      "Guided by Yessenia or a trusted member of her team.",
+      "Guided by Yessenia herself.",
       "Reserve with a 20% deposit. Pay the rest in cash or PayPal when we meet."
     ]
   },
@@ -136,12 +136,13 @@
   "toursPage": {
     "eyebrow": "All tours",
     "title": "Find your day in Medellín",
-    "subtitle": "Every tour is guided by Yessenia or a trusted member of her team.",
+    "subtitle": "Every tour is guided by Yessenia herself.",
     "all": "All",
     "from": "From",
     "perPerson": "per tour",
+    "priceOnWhatsApp": "Price confirmed on WhatsApp",
     "details": "View details",
-    "cta": "Choose one tour, or build a full itinerary for every day you are in Medellín.",
+    "cta": "Choose a tour and reserve it on WhatsApp.",
     "ctaTour": "Choose a tour"
   },
   "tour": {
@@ -194,16 +195,17 @@
   },
   "success": {
     "title": "You're booked",
-    "text": "Thank you. Check your email for the confirmation. Yessenia's team will be in touch to confirm pickup details.",
+    "text": "Thank you. Check your email for the confirmation. Yessenia will be in touch to confirm pickup details.",
     "home": "Back to home"
   },
   "about": {
     "eyebrow": "About",
     "title": "Hi, I'm Yessenia",
     "paragraphs": [
-      "I show you Medellín by day and by night. Nightlife is where I know the city best, so you can go out safely, have lots of fun and never worry about where to go.",
-      "[ASK YESSENIA: her story, where she grew up, why she became a guide]",
-      "[ASK YESSENIA: her team and the languages they speak]"
+      "I'm a personalized private tour guide and travel assistant in Medellín. I've been doing this for more than three years with one clear purpose: to show my city through local eyes, in a more real, unique, and intimate way. I wanted to offer something different from what people usually see on social media. My goal has always been to change the way visitors experience Medellín, Colombia, and Antioquia.",
+      "I'm not only a tour guide. I can also help you plan your entire trip, recommend and organize different activities in the city or surrounding areas, and assist you as a personal concierge. From special experiences to VIP halls and exclusive services, I'm here to make your stay smoother, more comfortable, and truly memorable.",
+      "I love meeting people, connecting with them, and learning from every traveler I guide. Each encounter has taught me something new and has helped me grow both as a guide and as a person.",
+      "If you're looking for an authentic, personal, and well-organized experience far from the crowds, I'd be happy to help you discover Medellín the way locals truly live it."
     ]
   },
   "contact": {
@@ -235,7 +237,6 @@
   "talk": {
     "title": "Hear it from Yessenia",
     "play": "Tap to play",
-    "open": "Open on Instagram",
     "items": [
       "Watch on Instagram",
       "Planning a trip to Medellín",

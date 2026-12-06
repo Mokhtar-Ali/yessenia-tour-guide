@@ -13,9 +13,9 @@ type ToursGridProps = {
 };
 
 export function ToursGrid({ tours, locale, labels }: ToursGridProps) {
-  const categories = Array.from(new Set(tours.map((tour) => tour.category[locale])));
+  const categories = Array.from(new Set(tours.flatMap((tour) => (tour.category ? [tour.category[locale]] : []))));
   const [active, setActive] = useState<string | null>(null);
-  const visible = active ? tours.filter((tour) => tour.category[locale] === active) : tours;
+  const visible = active ? tours.filter((tour) => tour.category?.[locale] === active) : tours;
 
   const chip = (selected: boolean) =>
     `rounded-full border px-5 py-2 text-sm font-semibold transition ${
@@ -24,16 +24,18 @@ export function ToursGrid({ tours, locale, labels }: ToursGridProps) {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-3">
-        <button type="button" className={chip(active === null)} onClick={() => setActive(null)}>
-          {labels.all}
-        </button>
-        {categories.map((category) => (
-          <button key={category} type="button" className={chip(active === category)} onClick={() => setActive(category)}>
-            {category}
+      {categories.length > 0 && (
+        <div className="flex flex-wrap gap-3">
+          <button type="button" className={chip(active === null)} onClick={() => setActive(null)}>
+            {labels.all}
           </button>
-        ))}
-      </div>
+          {categories.map((category) => (
+            <button key={category} type="button" className={chip(active === category)} onClick={() => setActive(category)}>
+              {category}
+            </button>
+          ))}
+        </div>
+      )}
 
       <motion.div layout className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
