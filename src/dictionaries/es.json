@@ -13,7 +13,7 @@
   "hero": {
     "eyebrow": "Medellín, Colombia",
     "title": "Conoce la Medellín real con alguien que la ama",
-    "subtitle": "Explora Medellín de día y disfruta su vida nocturna con seguridad y mucha diversión, de la mano de Yessenia y su equipo.",
+    "subtitle": "Explora Medellín de día y disfruta su vida nocturna con seguridad y mucha diversión, de la mano de Yessenia.",
     "cta": "Ver tours",
     "cta2": "Hablar con Yessenia",
     "cardLabel": "Tours desde",
@@ -30,7 +30,7 @@
     "title": "Por qué viajar con Yessenia",
     "lines": [
       "Tours en español e inglés.",
-      "Guiados por Yessenia o por alguien de confianza de su equipo.",
+      "Guiados por la propia Yessenia.",
       "Reserva con un depósito del 20%. El resto se paga en efectivo o por PayPal cuando nos veamos."
     ]
   },
@@ -136,7 +136,7 @@
   "toursPage": {
     "eyebrow": "Todos los tours",
     "title": "Encuentra tu día en Medellín",
-    "subtitle": "Cada tour es guiado por Yessenia o por un miembro de confianza de su equipo.",
+    "subtitle": "Cada tour es guiado por la propia Yessenia.",
     "all": "Todos",
     "from": "Desde",
     "perPerson": "por tour",
@@ -195,7 +195,7 @@
   },
   "success": {
     "title": "Reserva confirmada",
-    "text": "Gracias. Revisa tu correo para la confirmación. El equipo de Yessenia te contactará para confirmar los detalles de recogida.",
+    "text": "Gracias. Revisa tu correo para la confirmación. Yessenia te contactará para confirmar los detalles de recogida.",
     "home": "Volver al inicio"
   },
   "about": {

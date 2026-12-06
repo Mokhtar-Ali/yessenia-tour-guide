@@ -13,7 +13,7 @@
   "hero": {
     "eyebrow": "Medellín, Colombia",
     "title": "See the real Medellín with someone who loves it",
-    "subtitle": "Explore Medellín by day, and enjoy its nightlife safely and with lots of fun, guided by Yessenia and her team.",
+    "subtitle": "Explore Medellín by day, and enjoy its nightlife safely and with lots of fun, guided by Yessenia.",
     "cta": "Explore tours",
     "cta2": "Talk to Yessenia",
     "cardLabel": "Tours from",
@@ -30,7 +30,7 @@
     "title": "Why travel with Yessenia",
     "lines": [
       "Tours in English and Spanish.",
-      "Guided by Yessenia or a trusted member of her team.",
+      "Guided by Yessenia herself.",
       "Reserve with a 20% deposit. Pay the rest in cash or PayPal when we meet."
     ]
   },
@@ -136,7 +136,7 @@
   "toursPage": {
     "eyebrow": "All tours",
     "title": "Find your day in Medellín",
-    "subtitle": "Every tour is guided by Yessenia or a trusted member of her team.",
+    "subtitle": "Every tour is guided by Yessenia herself.",
     "all": "All",
     "from": "From",
     "perPerson": "per tour",
@@ -195,7 +195,7 @@
   },
   "success": {
     "title": "You're booked",
-    "text": "Thank you. Check your email for the confirmation. Yessenia's team will be in touch to confirm pickup details.",
+    "text": "Thank you. Check your email for the confirmation. Yessenia will be in touch to confirm pickup details.",
     "home": "Back to home"
   },
   "about": {
