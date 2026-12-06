@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/i18n";
-import { media } from "@/lib/media";
+import { tourPhoto } from "@/lib/media";
 
 type Localized = Record<Locale, string>;
 type LocalizedList = Record<Locale, string[]>;
@@ -24,7 +24,7 @@ export type Tour = {
 };
 
 /**
- * Photos are named <tour>-medellin-cover.jpg, <tour>-medellin-02.jpg, ... and live in the same Cloudflare R2 bucket as her other media,
+ * Photos are named <tour>-medellin-cover.jpg, <tour>-medellin-02.jpg, ... and live in the cleopatra-solutions-media R2 bucket (say-yes-medellin/tours),
  * not in this repo. To preview before they are uploaded, put the files in public/images/tours-local (git-ignored)
  * and set NEXT_PUBLIC_LOCAL_PHOTOS=1 in .env.local.
  */
@@ -32,7 +32,7 @@ function photos(fileBase: string, count: number): string[] {
   const local = process.env.NEXT_PUBLIC_LOCAL_PHOTOS === "1";
   return Array.from({ length: count }, (_, i) => {
     const name = `${fileBase}-${i === 0 ? "cover" : String(i + 1).padStart(2, "0")}.jpg`;
-    return local ? `/images/tours-local/${name}` : media(name);
+    return local ? `/images/tours-local/${name}` : tourPhoto(name);
   });
 }
 
