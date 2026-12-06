@@ -24,14 +24,14 @@ export type Tour = {
 };
 
 /**
- * Photos are named <slug>-01.jpg, <slug>-02.jpg, ... (cover first) and live in the same Cloudflare R2 bucket as her other media,
+ * Photos are named <tour>-medellin-cover.jpg, <tour>-medellin-02.jpg, ... and live in the same Cloudflare R2 bucket as her other media,
  * not in this repo. To preview before they are uploaded, put the files in public/images/tours-local (git-ignored)
  * and set NEXT_PUBLIC_LOCAL_PHOTOS=1 in .env.local.
  */
-function photos(slug: string, count: number): string[] {
+function photos(fileBase: string, count: number): string[] {
   const local = process.env.NEXT_PUBLIC_LOCAL_PHOTOS === "1";
   return Array.from({ length: count }, (_, i) => {
-    const name = `${slug}-${String(i + 1).padStart(2, "0")}.jpg`;
+    const name = `${fileBase}-${i === 0 ? "cover" : String(i + 1).padStart(2, "0")}.jpg`;
     return local ? `/images/tours-local/${name}` : media(name);
   });
 }
@@ -52,7 +52,7 @@ export const tours: Tour[] = [
       en: "A respectful, safe, and personal journey into one of Medellín's most inspiring stories.",
       es: "Un recorrido respetuoso, seguro y personal por una de las historias más inspiradoras de Medellín.",
     },
-    images: photos("comuna-13-graffiti-tour", 7),
+    images: photos("comuna-13-graffiti-tour-medellin", 7),
   },
   {
     slug: "pueblito-paisa",
@@ -65,7 +65,7 @@ export const tours: Tour[] = [
       en: "Enjoy colonial-style architecture, panoramic views of Medellín, and a peaceful taste of authentic paisa culture.",
       es: "Disfruta de arquitectura de estilo colonial, vistas panorámicas de Medellín y un tranquilo sabor de la auténtica cultura paisa.",
     },
-    images: photos("pueblito-paisa", 6),
+    images: photos("pueblito-paisa-medellin", 6),
   },
   {
     slug: "botanical-garden",
@@ -78,7 +78,7 @@ export const tours: Tour[] = [
       en: "Enjoy orchids, butterflies, lakes, and quiet spaces, ideal for nature lovers looking for calm inside the city.",
       es: "Disfruta de orquídeas, mariposas, lagos y espacios tranquilos, ideal para los amantes de la naturaleza que buscan calma dentro de la ciudad.",
     },
-    images: photos("botanical-garden", 8),
+    images: photos("botanical-garden-medellin", 8),
   },
   {
     slug: "parque-arvi",
@@ -91,7 +91,7 @@ export const tours: Tour[] = [
       en: "Enjoy walking trails, local markets, and a peaceful escape surrounded by mountains and green landscapes.",
       es: "Disfruta de senderos para caminar, mercados locales y un escape tranquilo rodeado de montañas y paisajes verdes.",
     },
-    images: photos("parque-arvi", 9),
+    images: photos("parque-arvi-medellin", 9),
   },
   {
     slug: "barrio-prado",
@@ -104,7 +104,7 @@ export const tours: Tour[] = [
       en: "A refined side of Medellín that few visitors discover.",
       es: "Un lado refinado de Medellín que pocos visitantes descubren.",
     },
-    images: photos("barrio-prado", 12),
+    images: photos("barrio-prado-medellin", 12),
   },
   {
     slug: "manrique-comuna-3",
@@ -117,7 +117,7 @@ export const tours: Tour[] = [
       en: "Street art, viewpoints, everyday life, and real stories that show another face of the city.",
       es: "Arte urbano, miradores, vida cotidiana e historias reales que muestran otra cara de la ciudad.",
     },
-    images: photos("manrique-comuna-3", 11),
+    images: photos("manrique-comuna-3-medellin", 11),
   },
   {
     slug: "centro-medellin",
@@ -130,7 +130,7 @@ export const tours: Tour[] = [
       en: "Museums, plazas, architecture, street life, and the energy of everyday Medellín in a guided and safe experience.",
       es: "Museos, plazas, arquitectura, vida de calle y la energía del Medellín de todos los días en una experiencia guiada y segura.",
     },
-    images: photos("centro-medellin", 16),
+    images: photos("centro-downtown-medellin", 16),
   },
 ];
 
