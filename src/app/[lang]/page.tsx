@@ -22,7 +22,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Hero locale={lang} hero={dict.hero} itineraryLabel={dict.featured.makeItinerary} />
+      <Hero locale={lang} hero={dict.hero} />
 
       <MemoriesBoard title={dict.memories.title} text={dict.memories.text} alt={dict.memories.alt} all={dict.memories.all} />
 
@@ -41,9 +41,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 className="rounded-full border border-burgundy px-6 py-3 text-sm font-semibold text-burgundy transition hover:bg-burgundy hover:text-white"
               >
                 {dict.featured.viewAll}
-              </Link>
-              <Link href={`${localePath(lang, "/tours")}#itinerary`} className="btn-signal rounded-full px-6 py-3 text-sm font-semibold">
-                {dict.featured.makeItinerary}
               </Link>
             </div>
           </div>
@@ -166,12 +163,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <div suppressHydrationWarning data-reveal="up" style={delay(400)} className="mt-9 flex flex-wrap justify-center gap-3">
             <Link href={localePath(lang, "/tours")} className="btn-signal inline-block rounded-full px-9 py-4 font-semibold">
               {dict.cta.button}
-            </Link>
-            <Link
-              href={`${localePath(lang, "/tours")}#itinerary`}
-              className="inline-block rounded-full border border-white/40 px-9 py-4 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10"
-            >
-              {dict.featured.makeItinerary}
             </Link>
           </div>
         </div>

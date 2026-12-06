@@ -50,7 +50,6 @@ export async function Footer({ locale, dict }: FooterProps) {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">{dict.footer.explore}</p>
           <ul className="mt-6 space-y-4">
             <li><Link href={localePath(locale, "/tours")} className={link}>{dict.nav.tours} {arrow}</Link></li>
-            <li><Link href={`${localePath(locale, "/tours")}#itinerary`} className={link}>{dict.featured.makeItinerary} {arrow}</Link></li>
             <li><Link href={localePath(locale, "/about")} className={link}>{dict.nav.about} {arrow}</Link></li>
             <li><Link href={localePath(locale, "/contact")} className={link}>{dict.nav.contact} {arrow}</Link></li>
           </ul>

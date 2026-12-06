@@ -47,12 +47,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
               <Link href={localePath(lang, "/tours")} className="btn-signal rounded-full px-7 py-3.5 font-semibold">
                 {dict.hero.cta}
               </Link>
-              <Link
-                href={`${localePath(lang, "/tours")}#itinerary`}
-                className="rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10"
-              >
-                {dict.featured.makeItinerary}
-              </Link>
             </div>
           </div>
 
