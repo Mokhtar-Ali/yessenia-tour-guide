@@ -7,6 +7,7 @@ import { getTour, tours } from "@/data/tours";
 import { getDictionary, isLocale, localePath, locales } from "@/lib/i18n";
 import { formatUsd } from "@/lib/pricing";
 import { delay } from "@/lib/reveal";
+import { tourReserveMessage, whatsappHref } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => tours.map((tour) => ({ lang, slug: tour.slug })));
@@ -27,7 +28,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
 
   const dict = await getDictionary(lang);
   const related = tours.filter((item) => item.slug !== tour.slug).slice(0, 3);
-  const checkoutHref = `${localePath(lang, "/checkout")}?tour=${tour.slug}`;
+  const reserveHref = whatsappHref(localePath(lang, "/contact"), tourReserveMessage(lang, tour.name[lang]));
 
   return (
     <>
@@ -107,12 +108,13 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
                 </div>
               </dl>
 
-              <Link
-                href={checkoutHref}
+              <a
+                href={reserveHref}
+                {...(reserveHref.startsWith("https://") ? { target: "_blank", rel: "noopener" } : {})}
                 className="btn-signal mt-8 block rounded-full px-6 py-4 text-center font-semibold"
               >
                 {dict.tour.reserve}
-              </Link>
+              </a>
               <p className="mt-3 text-center text-xs text-muted">{dict.tour.reserveNote}</p>
             </div>
           </div>
